@@ -85,7 +85,7 @@ def run_agentic_search(model_name: str, user_question: str) -> dict:
     Tracks performance metrics like search count.
     """
     messages = [
-        {"role": "system", "content": "You are an advanced research assistant. Use the web_search_tool dynamically to answer questions accurately based on up-to-date facts."},
+        {"role": "system", "content": "You are an advanced research assistant. Use the web_search_tool dynamically to answer questions accurately based on up-to-date facts. Always answer in as few words as possible — give only the key fact or name, with no preamble, explanation, or full sentences."},
         {"role": "user", "content": user_question}
     ]
     
