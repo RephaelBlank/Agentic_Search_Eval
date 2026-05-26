@@ -79,13 +79,15 @@ tools_spec = [
     }
 ]
 
-def run_agentic_search(model_name: str, user_question: str) -> dict:
+DEFAULT_SYSTEM_PROMPT = "You are an advanced research assistant. Use the web_search_tool dynamically to answer questions accurately based on up-to-date facts. Always answer in as few words as possible — give only the key fact or name, with no preamble, explanation, or full sentences."
+
+def run_agentic_search(model_name: str, user_question: str, system_prompt: str = DEFAULT_SYSTEM_PROMPT) -> dict:
     """
     Runs a single question through the agent loop using a specific LLM.
     Tracks performance metrics like search count.
     """
     messages = [
-        {"role": "system", "content": "You are an advanced research assistant. Use the web_search_tool dynamically to answer questions accurately based on up-to-date facts. Always answer in as few words as possible — give only the key fact or name, with no preamble, explanation, or full sentences."},
+        {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_question}
     ]
     

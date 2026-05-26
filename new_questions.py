@@ -36,4 +36,4 @@ def parse_questions(questions):
     return result
 
 
-new_questions_dataset = parse_questions(raw_questions)
+new_questions_dataset = parse_questions(raw_questions[:5])
