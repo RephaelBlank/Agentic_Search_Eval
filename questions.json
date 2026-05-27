@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "question": "Are Waste Land and Shikashika both types of drinks?",
+    "expected": "no"
+  },
+  {
+    "id": 2,
+    "question": "Was the Sacramento Deep Water Ship Channel or the Contra Costa Canal completed in an earlier year?",
+    "expected": "Contra Costa Canal"
+  },
+  {
+    "id": 3,
+    "question": "Are both Yangzhou and Jiangyan District considered coastal cities?",
+    "expected": "no"
+  },
+  {
+    "id": 4,
+    "question": "Are Edward F. Cline and Floyd Mutrux both screenwriters?",
+    "expected": "yes"
+  },
+  {
+    "id": 5,
+    "question": "Who wrote the novel that the movie directed by Stanley Kubrick that was sampled in the album \"Where Blood and Fire Bring Rest\" was based on?",
+    "expected": "Stephen King"
+  },
+  {
+    "id": 6,
+    "question": "What is the name of the daughter of the Irish entertainer in the girl band Maxi, Dick and Twink?",
+    "expected": "Chloë Alexandra Adele Emily Agnew"
+  },
+  {
+    "id": 7,
+    "question": "which has more acts Pagliacci or Suor Angelica?",
+    "expected": "Pagliacci"
+  },
+  {
+    "id": 8,
+    "question": "Which genus has more species: Sarracenia or Butea?",
+    "expected": "Sarracenia"
+  },
+  {
+    "id": 9,
+    "question": "In which six Western European territories have Celtic languages or cultural traits survived?",
+    "expected": "Brittany, Cornwall, Ireland, Isle of Man, Scotland and Wales."
+  },
+  {
+    "id": 10,
+    "question": "What Dutch painter specialized in domestic interior scenes of middle class life and has a painting of a young woman dressed in a yellow shawl in the Louvre, Paris?",
+    "expected": "Johannes Vermeer"
+  },
+  {
+    "id": 11,
+    "question": "How many records did the singer who sang \"Four Seasons of Love\" sell worldwide?",
+    "expected": "140 million"
+  },
+  {
+    "id": 12,
+    "question": "What profession do Raj Kapoor and Mike Cahill share?",
+    "expected": "director"
+  },
+  {
+    "id": 13,
+    "question": "The director of a film about Wong Fei-hung also made what film? ",
+    "expected": "\"The 36th Chamber of Shaolin\""
+  },
+  {
+    "id": 14,
+    "question": "Clone of clones played alongside a band from where? ",
+    "expected": "Cleveland, Ohio"
+  },
+  {
+    "id": 15,
+    "question": "How long is the river for which Frenchmans Creek is a tributary?",
+    "expected": "2844 km"
+  },
+  {
+    "id": 16,
+    "question": "Are Jerome Storm and Andrés Wood from the same country?",
+    "expected": "no"
+  },
+  {
+    "id": 17,
+    "question": "Aughton Park railway station is on a branch of the Northern Line how far from Liverpool?",
+    "expected": "12+3/4 mi northeast of Liverpool"
+  },
+  {
+    "id": 18,
+    "question": "Who is the son of the author of the short story \"The Enormous Radio.\"",
+    "expected": "Benjamin Hale Cheever"
+  },
+  {
+    "id": 19,
+    "question": "Are Yingkou and Fuding the same level of city?",
+    "expected": "no"
+  },
+  {
+    "id": 20,
+    "question": "One of the members of Dru Hill is nicknamed after which cartoon character?",
+    "expected": "Woody Woodpecker"
+  },
+  {
+    "id": 21,
+    "question": "Which came to market first, \"Hey Pa! There's a Goat on the Roof\" or \"Poleconomy\"",
+    "expected": "Hey Pa! There's a Goat on the Roof"
+  },
+  {
+    "id": 22,
+    "question": "Which of the following rock bands is from Chicago: Kill Hannah or Louis XIV?",
+    "expected": "Kill Hannah"
+  },
+  {
+    "id": 23,
+    "question": "Which battle came first, the Battle of Okinawa or Operation Diadem?",
+    "expected": "Operation Diadem"
+  },
+  {
+    "id": 24,
+    "question": "Which documentary film was released first Tar Creek or Volcanic Sprint?",
+    "expected": "Volcanic Sprint"
+  },
+  {
+    "id": 25,
+    "question": "Which musician is older, Chantal Claret or Max Green?",
+    "expected": "Chantal Claret"
+  },
+  {
+    "id": 26,
+    "question": "Luke Rockhold defeated the MMA fighter who was the first to earn a win against which champion in the UFC?",
+    "expected": "Anderson Silva"
+  },
+  {
+    "id": 27,
+    "question": "In which year did Baek Bong-ki appear in the South Korean drama film set in a high school?",
+    "expected": "2004"
+  },
+  {
+    "id": 28,
+    "question": "Which episode of SpongeBob SquarePants aired first, The Clash of Triton or To SquarePants or Not to SquarePants?\"",
+    "expected": "To SquarePants or Not to SquarePants"
+  },
+  {
+    "id": 29,
+    "question": "Who won more Grand Slam Titles, Liezel Huber or Billie Jean King?",
+    "expected": "Billie Jean King"
+  },
+  {
+    "id": 30,
+    "question": "Both Bishop Carroll Catholic High School and Kapaun Mt. Carmel Catholic High School are located in which city in Kansas?",
+    "expected": "Wichita"
+  }
+]

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eval Report</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 40px auto; padding: 0 20px; color: #222; }
+  h1 { border-bottom: 2px solid #333; padding-bottom: 8px; }
+  h2 { margin-top: 48px; border-bottom: 1px solid #ccc; padding-bottom: 6px; }
+  h4 { margin: 12px 0 6px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; vertical-align: top; }
+  th { background: #f0f0f0; }
+  .card { border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom: 20px; }
+  .card h3 { margin-top: 0; }
+  .expected { font-weight: bold; color: #1a6e1a; }
+  .wrong { font-weight: bold; color: #c0392b; }
+  .reasoning { color: #555; font-size: 0.9em; }
+  .badge { background: #555; color: #fff; border-radius: 10px; padding: 2px 8px; font-size: 0.8em; }
+  .inner { width: 100%; font-size: 0.9em; }
+  .search-step { background: #f8f8f8; border-left: 3px solid #aaa; padding: 8px 12px; margin: 8px 0; border-radius: 3px; }
+  .search-query { font-size: 0.9em; margin-bottom: 6px; }
+  .search-results { font-size: 0.8em; color: #444; white-space: pre-wrap; word-break: break-word; }
+  .no-search { color: #999; font-size: 0.85em; }
+  code { background: #e8e8e8; padding: 2px 5px; border-radius: 3px; font-size: 0.9em; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  .col-fail { border-left: 4px solid #e74c3c; padding-left: 12px; }
+  .col-ref { border-left: 4px solid #27ae60; padding-left: 12px; }
+  .ref-success { height: 100%; }
+  .badge-ok { background: #27ae60; color: #fff; border-radius: 10px; padding: 2px 8px; font-size: 0.75em; }
+  .badge-fail { background: #e74c3c; color: #fff; border-radius: 10px; padding: 2px 8px; font-size: 0.75em; }
+</style>
+</head>
+<body>
+<h1>Evaluation Report</h1>
+
+<h2>Accuracy by Model &amp; Prompt Variant</h2>
+<table>
+  <tr><th>Model</th><th>zero_shot</th><th>detailed</th><th>few_shot</th></tr>
+  <tr><td><b>gpt-4</b></td><td style="background:#ffc7ce;text-align:center">1/5 (20%)</td><td style="background:#ffeb9c;text-align:center">3/5 (60%)</td><td style="background:#ffc7ce;text-align:center">2/5 (40%)</td></tr><tr><td><b>llama-3.3-70b</b></td><td style="background:#ffeb9c;text-align:center">3/5 (60%)</td><td style="background:#ffeb9c;text-align:center">3/5 (60%)</td><td style="background:#ffc7ce;text-align:center">2/5 (40%)</td></tr>
+</table>
+
+<h2>High Variance Questions</h2>
+<p style="color:#555;font-size:0.9em">Questions where different models or prompts disagreed — sorted by variance score.</p>
+
+        <div class="card">
+          <h3>Q2 — variance 0.67 &nbsp;
+            <span class="badge">✓ 4/6</span></h3>
+          <p><strong>Question:</strong> In which year was the automaker that recently reported its first annual loss since 1955 founded?</p>
+          <p><strong>Expected:</strong> <span class="expected">1948</span></p>
+          <table class="inner">
+            <tr><th>Model</th><th>Variant</th><th>Answer</th><th>Correct?</th></tr>
+        
+            <tr style="background:#c6efce">
+              <td>gpt-4</td><td>detailed</td>
+              <td>Honda Motor Co., Ltd. was founded on September 24, 1948.</td>
+              <td style="text-align:center">✓</td>
+            </tr>
+            <tr style="background:#ffc7ce">
+              <td>gpt-4</td><td>few_shot</td>
+              <td>1946</td>
+              <td style="text-align:center">✗</td>
+            </tr>
+            <tr style="background:#ffc7ce">
+              <td>gpt-4</td><td>zero_shot</td>
+              <td>Honda was founded in October 1946.</td>
+              <td style="text-align:center">✗</td>
+            </tr>
+            <tr style="background:#c6efce">
+              <td>llama-3.3-70b</td><td>detailed</td>
+              <td>1948</td>
+              <td style="text-align:center">✓</td>
+            </tr>
+            <tr style="background:#c6efce">
+              <td>llama-3.3-70b</td><td>few_shot</td>
+              <td>1948</td>
+              <td style="text-align:center">✓</td>
+            </tr>
+            <tr style="background:#c6efce">
+              <td>llama-3.3-70b</td><td>zero_shot</td>
+              <td>1948</td>
+              <td style="text-align:center">✓</td>
+            </tr></table></div>
+        <div class="card">
+          <h3>Q5 — variance 0.67 &nbsp;
+            <span class="badge">✓ 4/6</span></h3>
+          <p><strong>Question:</strong> Which filmmaker received a lifetime achievement award during the opening ceremony at the 79th Cannes Film Festival this week?</p>
+          <p><strong>Expected:</strong> <span class="expected">Peter Jackson</span></p>
+          <table class="inner">
+            <tr><th>Model</th><th>Variant</th><th>Answer</th><th>Correct?</th></tr>
+        
+            <tr style="background:#c6efce">
+              <td>gpt-4</td><td>detailed</td>
+              <td>Peter Jackson received the lifetime achievement award at the 79th Cannes Film Festival.</td>
+              <td style="text-align:center">✓</td>
+            </tr>
+            <tr style="background:#c6efce">
+              <td>gpt-4</td><td>few_shot</td>
+              <td>Peter Jackson</td>
+              <td style="text-align:center">✓</td>
+            </tr>
+            <tr style="background:#ffc7ce">
+              <td>gpt-4</td><td>zero_shot</td>
+              <td>The filmmaker who received a lifetime achievement award at the 79th Cannes Film Festival was Spike Lee.</td>
+              <td style="text-align:center">✗</td>
+            </tr>
+            <tr style="background:#c6efce">
+              <td>llama-3.3-70b</td><td>detailed</td>
+              <td>Peter Jackson</td>
+              <td style="text-align:center">✓</td>
+            </tr>
+            <tr style="background:#ffc7ce">
+              <td>llama-3.3-70b</td><td>few_shot</td>
+              <td>Wong Kar Wai</td>
+              <td style="text-align:center">✗</td>
+            </tr>
+            <tr style="background:#c6efce">
+              <td>llama-3.3-70b</td><td>zero_shot</td>
+              <td>Peter Jackson</td>
+              <td style="text-align:center">✓</td>
+            </tr></table></div>
+
+<h2>Failure Drill-Down</h2>
+<p style="color:#555;font-size:0.9em">Every incorrect answer with full search chain.</p>
+
+            <div class="card failure">
+              <h3>Q1 — gpt-4 / detailed</h3>
+              <p><strong>Question:</strong> Among the heads of government of France, the United Kingdom, and West Germany in January 1970, whose head of government was born first?</p>
+              <p><strong>Expected:</strong> <span class="expected">The head of government of West Germany</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">Timeout: Max turns reached without final answer.</span></p>
+              <p class="reasoning"><em>Judge: The model provided a timeout message instead of an answer to the question.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: gpt-4 / detailed
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (5 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>Head of government of France January 1970</code></div><div class="search-results">Source: https://en.wikipedia.org/wiki/List_of_prime_ministers_of_France
+Content: # List of prime ministers of France. | Constitutions  * Fifth Republic * *Declaration of the Rights of Man and of the Citizen* |. The head of the government of France has been called the prime minister of France (French: *Premier ministre*) since 1959, when Michel Debré became the first officeholder appointed under the Fifth Republic. As was common in European democracies of the 1815–1958 period (the Bourbon Restoration and July Monarchy, the Second, Third, and Fourth Republic, as well as the Vichy regime), the head of government was called "President of the Council of Ministers" (*Président du Conseil des ministres*), generally shortened to "President of the Council" (*Président du Conseil*). This should not be confused with the elected office of president of the French Republic, who, as head of state, appoints the prime minister as head of government. This situation ended with the start of the French Revolution as the adoption of a constitution in 1791 reframed the power dynamics of the monarchy.
+
+Source: https://en.wikipedia.org/wiki/Charles_de_Gaulle
+Content: [Jump to content](https://en.wikipedia.org/wiki/Charles_de_Gaulle#bodyContent). *   [(Top)](https://en.wikipedia.org/wiki/Charles_de_Gaulle#). *   [3.1 Combat commander](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Combat_commander). *   [3.2 Prisoner](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Prisoner). *   [4 Between the wars](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Between_the_wars)Toggle Between the wars subsection. *   [4.4 1930s: Staff officer](https://en.wikipedia.org/wiki/Charles_de_Gaulle#1930s:_Staff_officer). *   [5.1 Division commander](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Division_commander). *   [5.2 Battle of France](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Battle_of_France). *   [5.2.1 Government minister](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Government_minister). *   [5.3.2 Algiers](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Algiers). *   [5.3.4 Return to France](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Return_to_France). *   [6.3 Victory in Europe](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Victory_in_Europe). *   [7 1946–1958: Out of power](https://en.wikipedia.org/wiki/Charles_de_Gaulle#1946%E2%80%931958:_Out_of_power)Toggle 1946–1958: Out of power subsection. *   [8.1 Algeria](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Algeria). *   [8.6 Foreign policy](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign_policy). *   [8.7 May 1968 and resignation](https://en.wikipedia.org/wiki/Charles_de_Gaulle#May_1968_and_resignation). *   [9.1 Retirement](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Retirement). *   [9.2 Death](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Death). *   [10 Personal life](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Personal_life). *   [11.1 Reputation](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Reputation). *   [11.2 Memorial](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Memorial). *   [12.1 French](https://en.wikipedia.org/wiki/Charles_de_Gaulle#French). *   [12.2 Foreign](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign). *   [12.3 Medals](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Medals). *   [13.1 French editions](https://en.wikipedia.org/wiki/Charles_de_Gaulle#French_editions). *   [13.2 English translations](https://en.wikipedia.org/wiki/Charles_de_Gaulle#English_translations). *   [14 See also](https://en.wikipedia.org/wiki/Charles_de_Gaulle#See_also). *   [15 Notes](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Notes). *   [16 References](https://en.wikipedia.org/wiki/Charles_de_Gaulle#References). *   [17.1 Biographies](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Biographies). *   [17.3 Politics](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Politics). *   [17.4 Foreign policy](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign_policy_2). *   [18 External links](https://en.wikipedia.org/wiki/Charles_de_Gaulle#External_links). *   [Article](https://en.wikipedia.org/wiki/Charles_de_Gaulle "View the content page [c]"). *   [Talk](https://en.wikipedia.org/wiki/Talk:Charles_de_Gaulle "Discuss improvements to the content page [t]"). *   [Read](https://en.wikipedia.org/wiki/Charles_de_Gaulle). *   [Read](https://en.wikipedia.org/wiki/Charles_de_Gaulle). *   [De Gaulle](https://en.wikipedia.org/wiki/Charles_de_Gaulle). 170 languages[Add topic](https://en.wikipedia.org/wiki/Charles_de_Gaulle#).
+
+Source: https://www.britannica.com/biography/Georges-Jean-Raymond-Pompidou
+Content: **Georges Pompidou** (born July 5, 1911, Montboudif, France—died April 2, 1974, Paris) was a French statesman, bank director, and teacher who was premier of the Fifth French Republic from 1962 to 1968 and president from 1969 until his death. In late 1944 he was introduced to Charles de Gaulle, who was then head of the provisional French government. Pompidou served from 1944 to 1946 on de Gaulle’s personal staff and remained a member of his “shadow Cabinet” after de Gaulle’s sudden resignation from the premiership in January 1946. De Gaulle had never lost touch with Pompidou, and, on his return to power at the time of the Algerian crisis (June 1958), he took Pompidou as his chief personal assistant (June 1958–January 1959). Defeated in a vote of censure in the National Assembly (October 1962), Pompidou resumed office after de Gaulle’s victory that same month in the plebiscite on the election of the president by universal suffrage.</div></div><div class="search-step"><div class="search-query">🔍 Search 2: <code>Head of government of the United Kingdom January 1970</code></div><div class="search-results">Source: https://www.facebook.com/10downingstreet/posts/edward-heath-became-prime-minister-on-this-day-in-1970-read-more-about-his-life-/10159678602028453
+Content: Edward HEATH (1970-1974): ConservativeDuring his time as prime minister, Heath oversaw the decimalisation of British coinage in 1971, and in
+
+Source: https://en.wikipedia.org/wiki/List_of_prime_ministers_of_the_United_Kingdom
+Content: Robert Walpole is considered the first prime minister of Great Britain. The prime minister of the United Kingdom is the principal minister of the crown of His Majesty's Government, and the head of the British Cabinet. Historians generally consider Robert Walpole, who led the government of the Kingdom of Great Britain for over twenty years from 1721, to be the first prime minister. The first prime minister of the United Kingdom of Great Britain and Ireland was William Pitt the Younger at its creation on 1 January 1801. The first to use the title in an official act was Benjamin Disraeli who signed the 1878 Treaty of Berlin as "Prime Minister of Her Britannic Majesty". The first prime minister of the current United Kingdom of Great Britain and Northern Ireland upon its creation in 1922 (when 26 Irish counties seceded and created the Irish Free State) was Andrew Bonar Law, although the country was not renamed officially until 1927, when Stanley Baldwin was the serving prime minister.
+
+Source: https://www.quora.com/What-political-party-was-in-power-in-1970-in-the-UK
+Content: The Labour Party was in Government with Harold Wilson as Prime Minister. The Conservative Party under the leadership of Prime Minister Edward Heath won the</div></div><div class="search-step"><div class="search-query">🔍 Search 3: <code>Birth date of Harold Wilson</code></div><div class="search-results">Source: https://www.britannica.com/biography/Harold-Wilson-Baron-Wilson-of-Rievaulx
+Content: **Harold Wilson** (born March 11, 1916, Huddersfield, Yorkshire, England—died May 24, 1995, London) was a Labour Party politician who was prime minister of the United Kingdom from 1964 to 1970 and from 1974 to 1976. Wilson resigned his post in April 1951 in protest against the introduction of national health service charges to finance rearmament for the Korean War. He became Labour’s spokesman on finance and foreign affairs, and in 1960 he mounted a left-wing challenge to Hugh Gaitskell for the party leadership. This failed, but after Gaitskell died in 1963, Wilson was elected leader of the Labour Party. He worked to consolidate the party, and after Labour won the general election of 1964, he became prime minister. In the general election of February 1974 the Conservatives won a plurality of the popular vote but were unable to form a coalition, so Wilson formed a government that March.
+
+Source: https://www.facebook.com/TodayInEnglishHistory/posts/50-years-ago-today-on-the-16th-of-march-1976-harold-wilson-surprised-england-and/1242445478103097
+Content: He was born James Harold Wilson, on the 11th of March 1916, in Cowlersley, Huddersfield, West Riding of Yorkshire, England. He announced his
+
+Source: https://www.nytimes.com/1995/05/25/obituaries/harold-wilson-twice-british-prime-minister-old-lion-labor-party-dies-79.html
+Content: James Harold Wilson was born on March 11, 1916, in Huddersfield, in ... date of the first Cabinet appointment of William Pitt, the</div></div><div class="search-step"><div class="search-query">🔍 Search 4: <code>Head of government of West Germany January 1970</code></div><div class="search-results">Source: https://www.facebook.com/GermanEmbassyUK/posts/west-germanys-first-chancellor-konrad-adenauer-was-born-150-years-ago-on-5-janua/1319561043549835
+Content: West Germany's first post-WW2 Chancellor, Konrad Adenauer, was born 150 years ago on 5 January 1876. During Adenauer's fourteen years in office,
+
+Source: https://en.wikipedia.org/wiki/Konrad_Adenauer
+Content: Konrad Hermann Joseph Adenauer (5 January 1876 – 19 April 1967) was a German statesman and politician who served as the first chancellor of West Germany
+
+Source: https://www.britannica.com/biography/Konrad-Adenauer
+Content: Konrad Adenauer was the first chancellor of the Federal Republic of Germany (West Germany; 1949–63), presiding over its reconstruction after</div></div><div class="search-step"><div class="search-query">🔍 Search 5: <code>Head of government of West Germany in 1970</code></div><div class="search-results">Source: https://www.facebook.com/groups/philatelycheatersaroundtheglobe/posts/24764759329792793
+Content: Gustav Heinemann (1899-1976): While later becoming President of West Germany, Heinemann served as Minister of the Interior in the early post-war
+
+Source: https://www.jstor.org/stable/40394847
+Content: of West Germany's foreign policy. Modified policy goals. Helmut Schmidt, it has been observed, is the first truly West German. Chancellor, a
+
+Source: https://www.ebsco.com/research-starters/politics-and-government/kohl-becomes-chancellor-west-germany
+Content: In 1982, Helmut Kohl became Chancellor of West Germany following the collapse of the coalition government led by Chancellor Helmut Schmidt, which consisted of the Social Democratic Party (SPD) and the Free Democratic Party (FDP). The FDP, led by Hans-Dietrich Genscher, shifted its support to the Christian Democratic Union (CDU) after a series of political tensions, ultimately leading to a constructive no-confidence vote that resulted in Kohl's election as chancellor on October 1, 1982. *The Free Democratic Party’s abandonment of its twelve-year coalition with the Social Democratic Party and its new alliance with the Christian Democratic party led to the first successful “constructive vote of no confidence” in the West German Bundestag, allowing Helmut Kohl to replace Helmut Schmidt as chancellor on October 1, 1982.*. In 1982, the West German government led by Chancellor Helmut Schmidt was based on a coalition of the Social Democratic Party (SPD) and the Free Democratic Party (FDP) first established in 1969.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q1 — gpt-4 / few_shot</h3>
+              <p><strong>Question:</strong> Among the heads of government of France, the United Kingdom, and West Germany in January 1970, whose head of government was born first?</p>
+              <p><strong>Expected:</strong> <span class="expected">The head of government of West Germany</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">Georges Pompidou was born on July 5, 1911.</span></p>
+              <p class="reasoning"><em>Judge: The model's answer identifies Georges Pompidou (head of government of France) and his birth date, but the correct answer states the head of government of West Germany was born first, indicating the model did not identify the correct individual.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: gpt-4 / few_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (4 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>head of government of France in January 1970</code></div><div class="search-results">Source: https://en.wikipedia.org/wiki/List_of_prime_ministers_of_France
+Content: # List of prime ministers of France. | Constitutions  * Fifth Republic * *Declaration of the Rights of Man and of the Citizen* |. The head of the government of France has been called the prime minister of France (French: *Premier ministre*) since 1959, when Michel Debré became the first officeholder appointed under the Fifth Republic. As was common in European democracies of the 1815–1958 period (the Bourbon Restoration and July Monarchy, the Second, Third, and Fourth Republic, as well as the Vichy regime), the head of government was called "President of the Council of Ministers" (*Président du Conseil des ministres*), generally shortened to "President of the Council" (*Président du Conseil*). This should not be confused with the elected office of president of the French Republic, who, as head of state, appoints the prime minister as head of government. This situation ended with the start of the French Revolution as the adoption of a constitution in 1791 reframed the power dynamics of the monarchy.
+
+Source: https://www.britannica.com/biography/Georges-Jean-Raymond-Pompidou
+Content: **Georges Pompidou** (born July 5, 1911, Montboudif, France—died April 2, 1974, Paris) was a French statesman, bank director, and teacher who was premier of the Fifth French Republic from 1962 to 1968 and president from 1969 until his death. In late 1944 he was introduced to Charles de Gaulle, who was then head of the provisional French government. Pompidou served from 1944 to 1946 on de Gaulle’s personal staff and remained a member of his “shadow Cabinet” after de Gaulle’s sudden resignation from the premiership in January 1946. De Gaulle had never lost touch with Pompidou, and, on his return to power at the time of the Algerian crisis (June 1958), he took Pompidou as his chief personal assistant (June 1958–January 1959). Defeated in a vote of censure in the National Assembly (October 1962), Pompidou resumed office after de Gaulle’s victory that same month in the plebiscite on the election of the president by universal suffrage.
+
+Source: https://en.wikipedia.org/wiki/Charles_de_Gaulle
+Content: [Jump to content](https://en.wikipedia.org/wiki/Charles_de_Gaulle#bodyContent). *   [(Top)](https://en.wikipedia.org/wiki/Charles_de_Gaulle#). *   [3.1 Combat commander](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Combat_commander). *   [3.2 Prisoner](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Prisoner). *   [4 Between the wars](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Between_the_wars)Toggle Between the wars subsection. *   [4.4 1930s: Staff officer](https://en.wikipedia.org/wiki/Charles_de_Gaulle#1930s:_Staff_officer). *   [5.1 Division commander](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Division_commander). *   [5.2 Battle of France](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Battle_of_France). *   [5.2.1 Government minister](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Government_minister). *   [5.3.2 Algiers](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Algiers). *   [5.3.4 Return to France](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Return_to_France). *   [6.3 Victory in Europe](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Victory_in_Europe). *   [7 1946–1958: Out of power](https://en.wikipedia.org/wiki/Charles_de_Gaulle#1946%E2%80%931958:_Out_of_power)Toggle 1946–1958: Out of power subsection. *   [8.1 Algeria](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Algeria). *   [8.6 Foreign policy](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign_policy). *   [8.7 May 1968 and resignation](https://en.wikipedia.org/wiki/Charles_de_Gaulle#May_1968_and_resignation). *   [9.1 Retirement](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Retirement). *   [9.2 Death](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Death). *   [10 Personal life](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Personal_life). *   [11.1 Reputation](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Reputation). *   [11.2 Memorial](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Memorial). *   [12.1 French](https://en.wikipedia.org/wiki/Charles_de_Gaulle#French). *   [12.2 Foreign](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign). *   [12.3 Medals](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Medals). *   [13.1 French editions](https://en.wikipedia.org/wiki/Charles_de_Gaulle#French_editions). *   [13.2 English translations](https://en.wikipedia.org/wiki/Charles_de_Gaulle#English_translations). *   [14 See also](https://en.wikipedia.org/wiki/Charles_de_Gaulle#See_also). *   [15 Notes](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Notes). *   [16 References](https://en.wikipedia.org/wiki/Charles_de_Gaulle#References). *   [17.1 Biographies](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Biographies). *   [17.3 Politics](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Politics). *   [17.4 Foreign policy](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign_policy_2). *   [18 External links](https://en.wikipedia.org/wiki/Charles_de_Gaulle#External_links). *   [Article](https://en.wikipedia.org/wiki/Charles_de_Gaulle "View the content page [c]"). *   [Talk](https://en.wikipedia.org/wiki/Talk:Charles_de_Gaulle "Discuss improvements to the content page [t]"). *   [Read](https://en.wikipedia.org/wiki/Charles_de_Gaulle). *   [Read](https://en.wikipedia.org/wiki/Charles_de_Gaulle). *   [De Gaulle](https://en.wikipedia.org/wiki/Charles_de_Gaulle). 170 languages[Add topic](https://en.wikipedia.org/wiki/Charles_de_Gaulle#).</div></div><div class="search-step"><div class="search-query">🔍 Search 2: <code>head of government of United Kingdom in January 1970</code></div><div class="search-results">Source: https://www.quora.com/What-political-party-was-in-power-in-1970-in-the-UK
+Content: The Labour Party was in Government with Harold Wilson as Prime Minister. The Conservative Party under the leadership of Prime Minister Edward Heath won the
+
+Source: https://www.facebook.com/10downingstreet/posts/edward-heath-became-prime-minister-on-this-day-in-1970-read-more-about-his-life-/10159678602028453
+Content: Edward HEATH (1970-1974): ConservativeDuring his time as prime minister, Heath oversaw the decimalisation of British coinage in 1971, and in
+
+Source: https://en.wikipedia.org/wiki/List_of_prime_ministers_of_the_United_Kingdom
+Content: Robert Walpole is considered the first prime minister of Great Britain. The prime minister of the United Kingdom is the principal minister of the crown of His Majesty's Government, and the head of the British Cabinet. Historians generally consider Robert Walpole, who led the government of the Kingdom of Great Britain for over twenty years from 1721, to be the first prime minister. The first prime minister of the United Kingdom of Great Britain and Ireland was William Pitt the Younger at its creation on 1 January 1801. The first to use the title in an official act was Benjamin Disraeli who signed the 1878 Treaty of Berlin as "Prime Minister of Her Britannic Majesty". The first prime minister of the current United Kingdom of Great Britain and Northern Ireland upon its creation in 1922 (when 26 Irish counties seceded and created the Irish Free State) was Andrew Bonar Law, although the country was not renamed officially until 1927, when Stanley Baldwin was the serving prime minister.</div></div><div class="search-step"><div class="search-query">🔍 Search 3: <code>Harold Wilson birthdate</code></div><div class="search-results">Source: https://www.britannica.com/biography/Harold-Wilson-Baron-Wilson-of-Rievaulx
+Content: **Harold Wilson** (born March 11, 1916, Huddersfield, Yorkshire, England—died May 24, 1995, London) was a Labour Party politician who was prime minister of the United Kingdom from 1964 to 1970 and from 1974 to 1976. Wilson resigned his post in April 1951 in protest against the introduction of national health service charges to finance rearmament for the Korean War. He became Labour’s spokesman on finance and foreign affairs, and in 1960 he mounted a left-wing challenge to Hugh Gaitskell for the party leadership. This failed, but after Gaitskell died in 1963, Wilson was elected leader of the Labour Party. He worked to consolidate the party, and after Labour won the general election of 1964, he became prime minister. In the general election of February 1974 the Conservatives won a plurality of the popular vote but were unable to form a coalition, so Wilson formed a government that March.
+
+Source: https://www.nytimes.com/1995/05/25/obituaries/harold-wilson-twice-british-prime-minister-old-lion-labor-party-dies-79.html
+Content: James Harold Wilson was born on March 11, 1916, in Huddersfield, in the north of England, a grim industrial region of poverty and radical
+
+Source: https://www.facebook.com/TodayInEnglishHistory/posts/50-years-ago-today-on-the-16th-of-march-1976-harold-wilson-surprised-england-and/1242445478103097
+Content: He was born James Harold Wilson, on the 11th of March 1916, in Cowlersley, Huddersfield, West Riding of Yorkshire, England. He announced his</div></div><div class="search-step"><div class="search-query">🔍 Search 4: <code>head of government of West Germany in January 1970</code></div><div class="search-results">Source: https://en.wikipedia.org/wiki/Willy_Brandt
+Content: Chancellor of West Germany from 1969 to 1974. | Leader of the Social Democratic Party |. **Willy Brandt** (German:  ⓘ; born **Herbert Ernst Karl Frahm**; 18 December 1913 – 8 October 1992) was a German politician and statesman who was leader of the Social Democratic Party of Germany (SPD) from 1964 to 1987 and concurrently served as the chancellor of West Germany from 1969 to 1974. He served as the foreign minister "Minister for Foreign Affairs (Germany)") and as the vice chancellor in Kurt Georg Kiesinger's cabinet, and became chancellor in 1969. He, along with half the youth-wing of the Lübeck SPD, left the party to join the more left wing Socialist Workers Party (SAP) in October 1931, which was allied to the POUM in Spain and, more significant to Brandt, had close ties with the Norwegian Labour Party "Labour Party (Norway)"). From October 1957 to 1966, Willy Brandt served as Governing Mayor of West Berlin, during a period of increasing tension in East–West relations that led to the construction of the Berlin Wall.
+
+Source: https://www.facebook.com/GermanEmbassyUK/posts/west-germanys-first-chancellor-konrad-adenauer-was-born-150-years-ago-on-5-janua/1319561043549835
+Content: West Germany's first post-WW2 Chancellor, Konrad Adenauer, was born 150 years ago on 5 January 1876. During Adenauer's fourteen years in office,
+
+Source: https://www.newworldencyclopedia.org/entry/West_Germany
+Content: | |  |  | | --- | --- | | ***Bundesrepublik Deutschland*  Federal Republic of Germany** | | | |  |  |  | | --- | --- | --- | | ←") Flag of Germany (1946-1949).svg.svg) | **1949 – 1990** | Blank.png → | | | | |  |  | | --- | --- | | Flag | Coat of arms | | Flag | Coat of arms | | | | **Motto** *Einigkeit und Recht und Freiheit* (German for "Unity and Justice and Freedom") | | | **Anthem** Das Lied der Deutschen | | | Location of Germany | | | **Capital** | Bonn | | **Language(s)** | German | | **Government** |  | | **President** | | | - 1949–1959 | Theodor Heuss | | - 1959–1969 | Heinrich Lübke | | - 1969–1974 | Gustav Heinemann | | - 1974–1979 | Walter Scheel | | - 1979–1984 | Karl Carstens | | - 1984– | Richard von Weizsäcker | | **Chancellor** | | | - 1949–1963 | Konrad Adenauer | | - 1963–1966 | Ludwig Erhard | | - 1966–1969 | Kurt Georg Kiesinger | | - 1969–1974 | Willy Brandt | | - 1974–1982 | Helmut Schmidt | | - 1982– | Helmut Kohl | | **Historical era** | Cold War | | - Established | May 23 | | - Reunification | October 3 | | **Area** | | | - 1990 | 248,717 km² (96,030 sq mi) | | **Population** | | | - 1990 est.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q1 — gpt-4 / zero_shot</h3>
+              <p><strong>Question:</strong> Among the heads of government of France, the United Kingdom, and West Germany in January 1970, whose head of government was born first?</p>
+              <p><strong>Expected:</strong> <span class="expected">The head of government of West Germany</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">The head of government of France in January 1970 was Georges Pompidou, who was born on July 5, 1911. The head of government of the United Kingdom was Harold Wilson, who was born on March 11, 1916. And the head of government of West Germany was Willy Brandt, who was born on December 18, 1913. Therefore, Georges Pompidou was born first.</span></p>
+              <p class="reasoning"><em>Judge: The model correctly identifies the birth dates but incorrectly concludes that Georges Pompidou was born first, when the correct answer states the head of government of West Germany was born first.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: gpt-4 / zero_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (4 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>head of government of France in January 1970</code></div><div class="search-results">Source: https://en.wikipedia.org/wiki/List_of_prime_ministers_of_France
+Content: # List of prime ministers of France. | Constitutions  * Fifth Republic * *Declaration of the Rights of Man and of the Citizen* |. The head of the government of France has been called the prime minister of France (French: *Premier ministre*) since 1959, when Michel Debré became the first officeholder appointed under the Fifth Republic. As was common in European democracies of the 1815–1958 period (the Bourbon Restoration and July Monarchy, the Second, Third, and Fourth Republic, as well as the Vichy regime), the head of government was called "President of the Council of Ministers" (*Président du Conseil des ministres*), generally shortened to "President of the Council" (*Président du Conseil*). This should not be confused with the elected office of president of the French Republic, who, as head of state, appoints the prime minister as head of government. This situation ended with the start of the French Revolution as the adoption of a constitution in 1791 reframed the power dynamics of the monarchy.
+
+Source: https://www.britannica.com/biography/Georges-Jean-Raymond-Pompidou
+Content: **Georges Pompidou** (born July 5, 1911, Montboudif, France—died April 2, 1974, Paris) was a French statesman, bank director, and teacher who was premier of the Fifth French Republic from 1962 to 1968 and president from 1969 until his death. In late 1944 he was introduced to Charles de Gaulle, who was then head of the provisional French government. Pompidou served from 1944 to 1946 on de Gaulle’s personal staff and remained a member of his “shadow Cabinet” after de Gaulle’s sudden resignation from the premiership in January 1946. De Gaulle had never lost touch with Pompidou, and, on his return to power at the time of the Algerian crisis (June 1958), he took Pompidou as his chief personal assistant (June 1958–January 1959). Defeated in a vote of censure in the National Assembly (October 1962), Pompidou resumed office after de Gaulle’s victory that same month in the plebiscite on the election of the president by universal suffrage.
+
+Source: https://en.wikipedia.org/wiki/Charles_de_Gaulle
+Content: [Jump to content](https://en.wikipedia.org/wiki/Charles_de_Gaulle#bodyContent). *   [(Top)](https://en.wikipedia.org/wiki/Charles_de_Gaulle#). *   [3.1 Combat commander](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Combat_commander). *   [3.2 Prisoner](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Prisoner). *   [4 Between the wars](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Between_the_wars)Toggle Between the wars subsection. *   [4.4 1930s: Staff officer](https://en.wikipedia.org/wiki/Charles_de_Gaulle#1930s:_Staff_officer). *   [5.1 Division commander](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Division_commander). *   [5.2 Battle of France](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Battle_of_France). *   [5.2.1 Government minister](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Government_minister). *   [5.3.2 Algiers](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Algiers). *   [5.3.4 Return to France](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Return_to_France). *   [6.3 Victory in Europe](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Victory_in_Europe). *   [7 1946–1958: Out of power](https://en.wikipedia.org/wiki/Charles_de_Gaulle#1946%E2%80%931958:_Out_of_power)Toggle 1946–1958: Out of power subsection. *   [8.1 Algeria](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Algeria). *   [8.6 Foreign policy](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign_policy). *   [8.7 May 1968 and resignation](https://en.wikipedia.org/wiki/Charles_de_Gaulle#May_1968_and_resignation). *   [9.1 Retirement](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Retirement). *   [9.2 Death](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Death). *   [10 Personal life](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Personal_life). *   [11.1 Reputation](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Reputation). *   [11.2 Memorial](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Memorial). *   [12.1 French](https://en.wikipedia.org/wiki/Charles_de_Gaulle#French). *   [12.2 Foreign](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign). *   [12.3 Medals](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Medals). *   [13.1 French editions](https://en.wikipedia.org/wiki/Charles_de_Gaulle#French_editions). *   [13.2 English translations](https://en.wikipedia.org/wiki/Charles_de_Gaulle#English_translations). *   [14 See also](https://en.wikipedia.org/wiki/Charles_de_Gaulle#See_also). *   [15 Notes](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Notes). *   [16 References](https://en.wikipedia.org/wiki/Charles_de_Gaulle#References). *   [17.1 Biographies](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Biographies). *   [17.3 Politics](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Politics). *   [17.4 Foreign policy](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign_policy_2). *   [18 External links](https://en.wikipedia.org/wiki/Charles_de_Gaulle#External_links). *   [Article](https://en.wikipedia.org/wiki/Charles_de_Gaulle "View the content page [c]"). *   [Talk](https://en.wikipedia.org/wiki/Talk:Charles_de_Gaulle "Discuss improvements to the content page [t]"). *   [Read](https://en.wikipedia.org/wiki/Charles_de_Gaulle). *   [Read](https://en.wikipedia.org/wiki/Charles_de_Gaulle). *   [De Gaulle](https://en.wikipedia.org/wiki/Charles_de_Gaulle). 170 languages[Add topic](https://en.wikipedia.org/wiki/Charles_de_Gaulle#).</div></div><div class="search-step"><div class="search-query">🔍 Search 2: <code>head of government of the United Kingdom in January 1970</code></div><div class="search-results">Source: https://www.facebook.com/10downingstreet/posts/edward-heath-became-prime-minister-on-this-day-in-1970-read-more-about-his-life-/10159678602028453
+Content: Edward HEATH (1970-1974): ConservativeDuring his time as prime minister, Heath oversaw the decimalisation of British coinage in 1971, and in
+
+Source: https://www.quora.com/What-political-party-was-in-power-in-1970-in-the-UK
+Content: The Labour Party was in Government with Harold Wilson as Prime Minister. The Conservative Party under the leadership of Prime Minister Edward Heath won the
+
+Source: https://en.wikipedia.org/wiki/List_of_prime_ministers_of_the_United_Kingdom
+Content: Robert Walpole is considered the first prime minister of Great Britain. The prime minister of the United Kingdom is the principal minister of the crown of His Majesty's Government, and the head of the British Cabinet. Historians generally consider Robert Walpole, who led the government of the Kingdom of Great Britain for over twenty years from 1721, to be the first prime minister. The first prime minister of the United Kingdom of Great Britain and Ireland was William Pitt the Younger at its creation on 1 January 1801. The first to use the title in an official act was Benjamin Disraeli who signed the 1878 Treaty of Berlin as "Prime Minister of Her Britannic Majesty". The first prime minister of the current United Kingdom of Great Britain and Northern Ireland upon its creation in 1922 (when 26 Irish counties seceded and created the Irish Free State) was Andrew Bonar Law, although the country was not renamed officially until 1927, when Stanley Baldwin was the serving prime minister.</div></div><div class="search-step"><div class="search-query">🔍 Search 3: <code>birth date of Harold Wilson</code></div><div class="search-results">Source: https://www.britannica.com/biography/Harold-Wilson-Baron-Wilson-of-Rievaulx
+Content: **Harold Wilson** (born March 11, 1916, Huddersfield, Yorkshire, England—died May 24, 1995, London) was a Labour Party politician who was prime minister of the United Kingdom from 1964 to 1970 and from 1974 to 1976. Wilson resigned his post in April 1951 in protest against the introduction of national health service charges to finance rearmament for the Korean War. He became Labour’s spokesman on finance and foreign affairs, and in 1960 he mounted a left-wing challenge to Hugh Gaitskell for the party leadership. This failed, but after Gaitskell died in 1963, Wilson was elected leader of the Labour Party. He worked to consolidate the party, and after Labour won the general election of 1964, he became prime minister. In the general election of February 1974 the Conservatives won a plurality of the popular vote but were unable to form a coalition, so Wilson formed a government that March.
+
+Source: https://www.facebook.com/TodayInEnglishHistory/posts/50-years-ago-today-on-the-16th-of-march-1976-harold-wilson-surprised-england-and/1242445478103097
+Content: He was born James Harold Wilson, on the 11th of March 1916, in Cowlersley, Huddersfield, West Riding of Yorkshire, England. He announced his
+
+Source: https://www.nytimes.com/1995/05/25/obituaries/harold-wilson-twice-british-prime-minister-old-lion-labor-party-dies-79.html
+Content: James Harold Wilson was born on March 11, 1916, in Huddersfield, in ... date of the first Cabinet appointment of William Pitt, the</div></div><div class="search-step"><div class="search-query">🔍 Search 4: <code>head of government of West Germany in January 1970</code></div><div class="search-results">Source: https://en.wikipedia.org/wiki/Willy_Brandt
+Content: Chancellor of West Germany from 1969 to 1974. | Leader of the Social Democratic Party |. **Willy Brandt** (German:  ⓘ; born **Herbert Ernst Karl Frahm**; 18 December 1913 – 8 October 1992) was a German politician and statesman who was leader of the Social Democratic Party of Germany (SPD) from 1964 to 1987 and concurrently served as the chancellor of West Germany from 1969 to 1974. He served as the foreign minister "Minister for Foreign Affairs (Germany)") and as the vice chancellor in Kurt Georg Kiesinger's cabinet, and became chancellor in 1969. He, along with half the youth-wing of the Lübeck SPD, left the party to join the more left wing Socialist Workers Party (SAP) in October 1931, which was allied to the POUM in Spain and, more significant to Brandt, had close ties with the Norwegian Labour Party "Labour Party (Norway)"). From October 1957 to 1966, Willy Brandt served as Governing Mayor of West Berlin, during a period of increasing tension in East–West relations that led to the construction of the Berlin Wall.
+
+Source: https://www.facebook.com/GermanEmbassyUK/posts/west-germanys-first-chancellor-konrad-adenauer-was-born-150-years-ago-on-5-janua/1319561043549835
+Content: West Germany's first post-WW2 Chancellor, Konrad Adenauer, was born 150 years ago on 5 January 1876. During Adenauer's fourteen years in office,
+
+Source: https://www.newworldencyclopedia.org/entry/West_Germany
+Content: | |  |  | | --- | --- | | ***Bundesrepublik Deutschland*  Federal Republic of Germany** | | | |  |  |  | | --- | --- | --- | | ←") Flag of Germany (1946-1949).svg.svg) | **1949 – 1990** | Blank.png → | | | | |  |  | | --- | --- | | Flag | Coat of arms | | Flag | Coat of arms | | | | **Motto** *Einigkeit und Recht und Freiheit* (German for "Unity and Justice and Freedom") | | | **Anthem** Das Lied der Deutschen | | | Location of Germany | | | **Capital** | Bonn | | **Language(s)** | German | | **Government** |  | | **President** | | | - 1949–1959 | Theodor Heuss | | - 1959–1969 | Heinrich Lübke | | - 1969–1974 | Gustav Heinemann | | - 1974–1979 | Walter Scheel | | - 1979–1984 | Karl Carstens | | - 1984– | Richard von Weizsäcker | | **Chancellor** | | | - 1949–1963 | Konrad Adenauer | | - 1963–1966 | Ludwig Erhard | | - 1966–1969 | Kurt Georg Kiesinger | | - 1969–1974 | Willy Brandt | | - 1974–1982 | Helmut Schmidt | | - 1982– | Helmut Kohl | | **Historical era** | Cold War | | - Established | May 23 | | - Reunification | October 3 | | **Area** | | | - 1990 | 248,717 km² (96,030 sq mi) | | **Population** | | | - 1990 est.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q1 — llama-3.3-70b / detailed</h3>
+              <p><strong>Question:</strong> Among the heads of government of France, the United Kingdom, and West Germany in January 1970, whose head of government was born first?</p>
+              <p><strong>Expected:</strong> <span class="expected">The head of government of West Germany</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">Georges Pompidou</span></p>
+              <p class="reasoning"><em>Judge: Georges Pompidou was the President (Head of State) of France in January 1970, not the Head of Government (Prime Minister), and the head of government of West Germany (Willy Brandt, born 1913) was born earlier than the head of government of France (Jacques Chaban-Delmas, born 1915) and the UK (Harold Wilson, born 1916).</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: llama-3.3-70b / detailed
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>birth dates of French, UK, and West German heads of government in January 1970</code></div><div class="search-results">Source: https://www.history.com/this-day-in-history/january-30/adolf-hitler-is-named-chancellor-of-germany
+Content: On January 30, 1933, President Paul von Hindenburg names Adolf Hitler, leader or *führer* of the National Socialist German Workers Party (or Nazi Party), as chancellor of Germany. At the next round of elections in November, the Nazis lost ground—but the Communists gained it, a paradoxical effect of Schleicher’s efforts that made right-wing forces in Germany even more determined to get Hitler into power. In a series of complicated negotiations, ex-Chancellor Franz von Papen, backed by prominent German businessmen and the conservative German National People’s Party (DNVP), convinced Hindenburg to appoint Hitler as chancellor, with the understanding that von Papen as vice-chancellor and other non-Nazis in key government positions would contain and temper Hitler’s more brutal tendencies. Hitler’s emergence as chancellor on January 30, 1933, marked a crucial turning point for Germany and, ultimately, for the world. Discover more of the major events, famous births, notable deaths and everything else history-making that happened on January 30th.
+
+Source: https://www.britannica.com/biography/Charles-de-Gaulle-president-of-France
+Content: Roosevelt, Charles de Gaulle, and Winston Churchill; Casablanca Conference   Charles de Gaulle  Watch West German Chancellor Adenauer greet French President de Gaulle to forge diplomatic ties after WWII. * What were Charles de Gaulle’s policies as president of France? * HistoryNet - Charles de Gaulle: Wartime Leader of France. * Warfare History Network - Free France Resurgent: Charles de Gaulle in World War II. Charles de Gaulle Charles de Gaulle, 1967. # Charles de Gaulle. Charles de Gaulle led the Free French forces in resisting capitulation to Germany during World War II and became provisional president of France in the immediate aftermath of the war. Later he was an architect of the Fifth Republic and was president from 1959 to 1969. Charles de Gaulle was undersecretary of state for defense and war when Marshal Philippe Pétain took over the government of France with the intention of signing an armistice with Adolf Hitler.
+
+Source: https://en.wikipedia.org/wiki/West_Germany
+Content: # West Germany. **West Germany** was the common English name for the **Federal Republic of Germany** (**FRG**) from its formation on 23 May 1949 until its reunification with East Germany on 3 October 1990. It was sometimes known as the **Bonn Republic** after its capital city of Bonn, or as the **Second German Republic**. During the Cold War, the western portion of Germany and the associated territory of West Berlin were parts of the Western Bloc. West Germany was formed as a political entity during the Allied occupation of Germany after World War II, established from twelve states formed in the three Allied zones of occupation held by the United States, the United Kingdom, and France. | Location of West Germany (dark green) in Europe (dark grey) Show globe  Location of West Germany (dark green) in Europe (dark grey) Show map of Europe  Territory of West Germany  Lands of East Germany and West Berlin, claimed by West Germany until 1973 and 1990 respectively  Lands of pre-1937 Germany that were annexed by Poland and the Soviet Union after World War II, claimed by West Germany until 1972 "Treaty of Warsaw (1970)")    Show territorial claims | |.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q1 — llama-3.3-70b / few_shot</h3>
+              <p><strong>Question:</strong> Among the heads of government of France, the United Kingdom, and West Germany in January 1970, whose head of government was born first?</p>
+              <p><strong>Expected:</strong> <span class="expected">The head of government of West Germany</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">Georges Pompidou was born on August 5, 1911, Edward Heath was born on July 9, 1916, and Willy Brandt was born on December 18, 1913. Charles de Gaulle was born on November 22, 1890. 
+
+Charles de Gaulle</span></p>
+              <p class="reasoning"><em>Judge: The model incorrectly identifies Charles de Gaulle as a head of government in January 1970, as he had resigned in April 1969, and also incorrectly lists Edward Heath for the UK, who became Prime Minister later in 1970.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: llama-3.3-70b / few_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>birth dates of heads of government of France, the United Kingdom, and West Germany in January 1970</code></div><div class="search-results">Source: https://www.bbc.co.uk/history/historic_figures/gaulle_charles_de.shtml
+Content: *De Gaulle was a French general and statesman, leader of the Free French during World War Two and the architect of the Fifth Republic. Charles de Gaulle was born in Lille on 22 November 1890 and grew up in Paris, where his father was a teacher. De Gaulle chose a military career and served with distinction in World War One. During the 1930s he wrote books and articles on military subjects, criticising France's reliance on the Maginot Line for defence against Germany and advocating the formation of mechanised armoured columns. As under-secretary of national defence and war, de Gaulle refused to accept the French government's truce with the Germans and escaped to London, where he announced the formation of a French government in exile. As president of the provisional government, he guided France through the writing of the constitution on which the Fourth Republic was based. The French people approved a new constitution and voted de Gaulle president of the Fifth Republic.
+
+Source: https://en.wikipedia.org/wiki/Charles_de_Gaulle
+Content: [Jump to content](https://en.wikipedia.org/wiki/Charles_de_Gaulle#bodyContent). *   [(Top)](https://en.wikipedia.org/wiki/Charles_de_Gaulle#). *   [3.1 Combat commander](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Combat_commander). *   [3.2 Prisoner](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Prisoner). *   [4 Between the wars](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Between_the_wars)Toggle Between the wars subsection. *   [4.4 1930s: Staff officer](https://en.wikipedia.org/wiki/Charles_de_Gaulle#1930s:_Staff_officer). *   [5.1 Division commander](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Division_commander). *   [5.2 Battle of France](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Battle_of_France). *   [5.2.1 Government minister](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Government_minister). *   [5.3.2 Algiers](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Algiers). *   [5.3.4 Return to France](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Return_to_France). *   [6.3 Victory in Europe](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Victory_in_Europe). *   [7 1946–1958: Out of power](https://en.wikipedia.org/wiki/Charles_de_Gaulle#1946%E2%80%931958:_Out_of_power)Toggle 1946–1958: Out of power subsection. *   [8.1 Algeria](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Algeria). *   [8.6 Foreign policy](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign_policy). *   [8.7 May 1968 and resignation](https://en.wikipedia.org/wiki/Charles_de_Gaulle#May_1968_and_resignation). *   [9.1 Retirement](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Retirement). *   [9.2 Death](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Death). *   [10 Personal life](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Personal_life). *   [11.1 Reputation](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Reputation). *   [11.2 Memorial](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Memorial). *   [12.1 French](https://en.wikipedia.org/wiki/Charles_de_Gaulle#French). *   [12.2 Foreign](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign). *   [12.3 Medals](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Medals). *   [13.1 French editions](https://en.wikipedia.org/wiki/Charles_de_Gaulle#French_editions). *   [13.2 English translations](https://en.wikipedia.org/wiki/Charles_de_Gaulle#English_translations). *   [14 See also](https://en.wikipedia.org/wiki/Charles_de_Gaulle#See_also). *   [15 Notes](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Notes). *   [16 References](https://en.wikipedia.org/wiki/Charles_de_Gaulle#References). *   [17.1 Biographies](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Biographies). *   [17.3 Politics](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Politics). *   [17.4 Foreign policy](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign_policy_2). *   [18 External links](https://en.wikipedia.org/wiki/Charles_de_Gaulle#External_links). *   [Article](https://en.wikipedia.org/wiki/Charles_de_Gaulle "View the content page [c]"). *   [Talk](https://en.wikipedia.org/wiki/Talk:Charles_de_Gaulle "Discuss improvements to the content page [t]"). *   [Read](https://en.wikipedia.org/wiki/Charles_de_Gaulle). *   [Read](https://en.wikipedia.org/wiki/Charles_de_Gaulle). *   [De Gaulle](https://en.wikipedia.org/wiki/Charles_de_Gaulle). 170 languages[Add topic](https://en.wikipedia.org/wiki/Charles_de_Gaulle#).
+
+Source: https://www.britannica.com/biography/Charles-de-Gaulle-president-of-France
+Content: Roosevelt, Charles de Gaulle, and Winston Churchill; Casablanca Conference   Charles de Gaulle  Watch West German Chancellor Adenauer greet French President de Gaulle to forge diplomatic ties after WWII. * What were Charles de Gaulle’s policies as president of France? * HistoryNet - Charles de Gaulle: Wartime Leader of France. * Warfare History Network - Free France Resurgent: Charles de Gaulle in World War II. Charles de Gaulle Charles de Gaulle, 1967. # Charles de Gaulle. Charles de Gaulle led the Free French forces in resisting capitulation to Germany during World War II and became provisional president of France in the immediate aftermath of the war. Later he was an architect of the Fifth Republic and was president from 1959 to 1969. Charles de Gaulle was undersecretary of state for defense and war when Marshal Philippe Pétain took over the government of France with the intention of signing an armistice with Adolf Hitler.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q1 — llama-3.3-70b / zero_shot</h3>
+              <p><strong>Question:</strong> Among the heads of government of France, the United Kingdom, and West Germany in January 1970, whose head of government was born first?</p>
+              <p><strong>Expected:</strong> <span class="expected">The head of government of West Germany</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">Georges Pompidou of France, born November 5, 1911, Edward Heath of the United Kingdom, born July 9, 1916, and Willy Brandt of West Germany, born December 18, 1913. 
+
+Georges Pompidou was born first.</span></p>
+              <p class="reasoning"><em>Judge: The model incorrectly identifies Georges Pompidou as being born first, whereas the correct answer states the head of government of West Germany was born first.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: llama-3.3-70b / zero_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>birth date of heads of government of France, the United Kingdom, and West Germany in January 1970</code></div><div class="search-results">Source: https://www.bbc.co.uk/history/historic_figures/gaulle_charles_de.shtml
+Content: *De Gaulle was a French general and statesman, leader of the Free French during World War Two and the architect of the Fifth Republic. Charles de Gaulle was born in Lille on 22 November 1890 and grew up in Paris, where his father was a teacher. De Gaulle chose a military career and served with distinction in World War One. During the 1930s he wrote books and articles on military subjects, criticising France's reliance on the Maginot Line for defence against Germany and advocating the formation of mechanised armoured columns. As under-secretary of national defence and war, de Gaulle refused to accept the French government's truce with the Germans and escaped to London, where he announced the formation of a French government in exile. As president of the provisional government, he guided France through the writing of the constitution on which the Fourth Republic was based. The French people approved a new constitution and voted de Gaulle president of the Fifth Republic.
+
+Source: https://www.gov.uk/government/news/pm-call-with-chancellor-merz-of-germany-and-president-macron-of-france-9-january-2026
+Content: ## Cookies on GOV.UK. We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services. We also use cookies set by other sites to help us deliver content from their services. The Prime Minister spoke to the German Chancellor Friedrich Merz and French President Emmanuel Macron this morning. The Prime Minister spoke to the German Chancellor Friedrich Merz and French President Emmanuel Macron this morning, following the meeting of the Coalition of the Willing in Paris. The leaders began by reflecting on the strong unity in support of Ukraine at Tuesday’s meeting, and the good progress made on next steps. Russia’s ongoing attacks in Ukraine, including of the use of an Oreshnik intermediate-range ballistic missile in Western Ukraine this morning, were escalatory and unacceptable, the leaders agreed. Turning to the situation in Iran, the leaders agreed on the need for close coordination as events evolved and the Prime Minister reiterated his support for those who exercised their right to peaceful protest.
+
+Source: https://en.wikipedia.org/wiki/Charles_de_Gaulle
+Content: [Jump to content](https://en.wikipedia.org/wiki/Charles_de_Gaulle#bodyContent). *   [(Top)](https://en.wikipedia.org/wiki/Charles_de_Gaulle#). *   [3.1 Combat commander](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Combat_commander). *   [3.2 Prisoner](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Prisoner). *   [4 Between the wars](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Between_the_wars)Toggle Between the wars subsection. *   [4.4 1930s: Staff officer](https://en.wikipedia.org/wiki/Charles_de_Gaulle#1930s:_Staff_officer). *   [5.1 Division commander](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Division_commander). *   [5.2 Battle of France](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Battle_of_France). *   [5.2.1 Government minister](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Government_minister). *   [5.3.2 Algiers](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Algiers). *   [5.3.4 Return to France](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Return_to_France). *   [6.3 Victory in Europe](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Victory_in_Europe). *   [7 1946–1958: Out of power](https://en.wikipedia.org/wiki/Charles_de_Gaulle#1946%E2%80%931958:_Out_of_power)Toggle 1946–1958: Out of power subsection. *   [8.1 Algeria](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Algeria). *   [8.6 Foreign policy](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign_policy). *   [8.7 May 1968 and resignation](https://en.wikipedia.org/wiki/Charles_de_Gaulle#May_1968_and_resignation). *   [9.1 Retirement](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Retirement). *   [9.2 Death](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Death). *   [10 Personal life](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Personal_life). *   [11.1 Reputation](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Reputation). *   [11.2 Memorial](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Memorial). *   [12.1 French](https://en.wikipedia.org/wiki/Charles_de_Gaulle#French). *   [12.2 Foreign](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign). *   [12.3 Medals](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Medals). *   [13.1 French editions](https://en.wikipedia.org/wiki/Charles_de_Gaulle#French_editions). *   [13.2 English translations](https://en.wikipedia.org/wiki/Charles_de_Gaulle#English_translations). *   [14 See also](https://en.wikipedia.org/wiki/Charles_de_Gaulle#See_also). *   [15 Notes](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Notes). *   [16 References](https://en.wikipedia.org/wiki/Charles_de_Gaulle#References). *   [17.1 Biographies](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Biographies). *   [17.3 Politics](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Politics). *   [17.4 Foreign policy](https://en.wikipedia.org/wiki/Charles_de_Gaulle#Foreign_policy_2). *   [18 External links](https://en.wikipedia.org/wiki/Charles_de_Gaulle#External_links). *   [Article](https://en.wikipedia.org/wiki/Charles_de_Gaulle "View the content page [c]"). *   [Talk](https://en.wikipedia.org/wiki/Talk:Charles_de_Gaulle "Discuss improvements to the content page [t]"). *   [Read](https://en.wikipedia.org/wiki/Charles_de_Gaulle). *   [Read](https://en.wikipedia.org/wiki/Charles_de_Gaulle). *   [De Gaulle](https://en.wikipedia.org/wiki/Charles_de_Gaulle). 170 languages[Add topic](https://en.wikipedia.org/wiki/Charles_de_Gaulle#).</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q2 — gpt-4 / few_shot</h3>
+              <p><strong>Question:</strong> In which year was the automaker that recently reported its first annual loss since 1955 founded?</p>
+              <p><strong>Expected:</strong> <span class="expected">1948</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">1946</span></p>
+              <p class="reasoning"><em>Judge: The model's answer of 1946 does not match the correct founding year of 1948.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: gpt-4 / few_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (2 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>automaker first annual loss since 1955</code></div><div class="search-results">Source: https://finance.yahoo.com/markets/stocks/articles/honda-just-reported-first-annual-232700301.html
+Content: Instead of posting billions in earnings, Honda reported a net loss equivalent to roughly $2.6 billion. That's a staggering swing for a company
+
+Source: https://www.facebook.com/WPSDLocal6/posts/the-auto-industrys-massive-pullback-from-its-electric-vehicle-plans-has-claimed-/1421370770026109
+Content: Japanese automaker Honda has recorded its first annual loss since going public in the 1950s, signaling major challenges in its business
+
+Source: https://www.foxbusiness.com/retail/honda-posts-first-ever-annual-loss-nearly-70-years-electric-vehicle-bet-backfires
+Content: * This is an amazing time to be an investor, VanEck CEO says. * NYC grocers push back on Mamdani's city-run grocery stores plan. * NYC grocers push back on Mamdani’s city-owned store plan. ## The Japanese automaker was hit with $9B in restructuring costs due to low EV demand and Trump's 'Made in America' policies. Valvoline CEO Lori Flees discusses the used car boom, decreased interest in electric vehicles and more on ‘The Claman Countdown.’ video. Valvoline CEO Lori Flees discusses the used car boom, decreased interest in electric vehicles and more on ‘The Claman Countdown.’. The Japanese car company’s bet on electric vehicle sales left it with $9 billion in restructuring costs due to low demand and President Donald Trump’s "Made in America" policies. CEO Toshihiro Mibe said on Thursday that the company, which suffered a $2.7 billion loss, would also abandon its target to make electric vehicle sales 20% of profits by 2030.</div></div><div class="search-step"><div class="search-query">🔍 Search 2: <code>Honda founding year</code></div><div class="search-results">Source: https://en.wikipedia.org/wiki/Honda
+Content: # Honda. | Subsidiaries | List   * **Transportation**   + American Honda Motor Company     - Honda Aircraft Company     - Honda Marine     - Honda Racing Corporation USA   + Astemo (61%)   + Astra Honda Motor (50%)   + Dongfeng Honda (50%)   + GAC Honda (50%)   + Honda Atlas (51%)   + Honda Australia   + Honda Canada   + Honda Cars India   + Honda Motorcycle & Scooter India   + Honda Mexico   + Honda Prospect Motor (51%)   + Honda Taiwan   + Honda Vietnam (42%)   + Montesa Honda (88%)   + Sony Honda Mobility (50%)**Engines**   + Honda Aero     - GE Honda Aero Engines (50%)**Motorsport**   + Honda Racing Corporation   + Honda Mobilityland |. Founded in October 1946 by Soichiro Honda, Honda has been the world's largest motorcycle manufacturer since 1959, reaching a production of 500 million as of May 2025. As of 2026, Honda is one of the world's major manufacturers, with an estimated market capitalization of around US$32,000,000,000. Honda has built and sold the most produced motor vehicle in history, the Honda Super Cub. Honda was the first Japanese automobile manufacturer to release a dedicated luxury brand, Acura, in March 1986.
+
+Source: https://www.facebook.com/HondaPowersports/posts/on-this-day-in-1906-hondas-founder-was-born-in-a-small-village-near-mount-fuji-f/742079944625730
+Content: **Founding and Early Years**: - Honda Motor Co., Ltd. was founded by Soichiro Honda and Takeo Fujisawa on September 24, 1948. - Initially
+
+Source: https://global.honda/en/about/history-digest/75years-history/chapter1/section1
+Content: One day young Mr. Honda was sent on a solo business trip to Morioka, in the northern part of Japan, for repair work on a fire engine. Nearly a year later, in 1946, Mr. Honda ended his work hiatus, with an idea to start a business with engine-powered mobility products. In October of the same year, the company began sales of auxiliary bicycle engines and immediately undertook the development of its first original engine, namely the Honda A-Type, for which production began in the following year. Buoyed by the success of the A-Type engine, Mr. Honda founded Honda Motor Co., Ltd. In later years, Mr. Kawashima noted that around the time the Dream D-Type was launched, Soichiro Honda began talking about being “number one in the world.”. Mr. Soichiro Honda and Mr. Takeo Fujisawa, two men with vastly different backgrounds and personalities, met for the first time one sultry summer day in August 1949, a year after the founding of Honda.</div></div>
+                </div>
+                <div class="col-ref">
+                  
+                <div class="ref-success">
+                  <h4>✓ Successful run for comparison: gpt-4 / detailed
+                    &nbsp;<span class="badge-ok">correct</span></h4>
+                  <p><strong>Answer:</strong> Honda Motor Co., Ltd. was founded on September 24, 1948.</p>
+                  <p><strong>Search chain (2 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>automaker first annual loss since 1955</code></div><div class="search-results">Source: https://finance.yahoo.com/markets/stocks/articles/honda-just-reported-first-annual-232700301.html
+Content: Instead of posting billions in earnings, Honda reported a net loss equivalent to roughly $2.6 billion. That's a staggering swing for a company
+
+Source: https://www.facebook.com/WPSDLocal6/posts/the-auto-industrys-massive-pullback-from-its-electric-vehicle-plans-has-claimed-/1421370770026109
+Content: Japanese automaker Honda has recorded its first annual loss since going public in the 1950s, signaling major challenges in its business
+
+Source: https://www.foxbusiness.com/retail/honda-posts-first-ever-annual-loss-nearly-70-years-electric-vehicle-bet-backfires
+Content: * This is an amazing time to be an investor, VanEck CEO says. * NYC grocers push back on Mamdani's city-run grocery stores plan. * NYC grocers push back on Mamdani’s city-owned store plan. ## The Japanese automaker was hit with $9B in restructuring costs due to low EV demand and Trump's 'Made in America' policies. Valvoline CEO Lori Flees discusses the used car boom, decreased interest in electric vehicles and more on ‘The Claman Countdown.’ video. Valvoline CEO Lori Flees discusses the used car boom, decreased interest in electric vehicles and more on ‘The Claman Countdown.’. The Japanese car company’s bet on electric vehicle sales left it with $9 billion in restructuring costs due to low demand and President Donald Trump’s "Made in America" policies. CEO Toshihiro Mibe said on Thursday that the company, which suffered a $2.7 billion loss, would also abandon its target to make electric vehicle sales 20% of profits by 2030.</div></div><div class="search-step"><div class="search-query">🔍 Search 2: <code>year Honda was founded</code></div><div class="search-results">Source: https://www.facebook.com/HondaPowersports/posts/on-this-day-in-1906-hondas-founder-was-born-in-a-small-village-near-mount-fuji-f/742079944625730
+Content: **Founding and Early Years**: - Honda Motor Co., Ltd. was founded by Soichiro Honda and Takeo Fujisawa on September 24, 1948. - Initially
+
+Source: https://global.honda/en/about/history-digest/75years-history/chapter1/section1
+Content: One day young Mr. Honda was sent on a solo business trip to Morioka, in the northern part of Japan, for repair work on a fire engine. Nearly a year later, in 1946, Mr. Honda ended his work hiatus, with an idea to start a business with engine-powered mobility products. In October of the same year, the company began sales of auxiliary bicycle engines and immediately undertook the development of its first original engine, namely the Honda A-Type, for which production began in the following year. Buoyed by the success of the A-Type engine, Mr. Honda founded Honda Motor Co., Ltd. In later years, Mr. Kawashima noted that around the time the Dream D-Type was launched, Soichiro Honda began talking about being “number one in the world.”. Mr. Soichiro Honda and Mr. Takeo Fujisawa, two men with vastly different backgrounds and personalities, met for the first time one sultry summer day in August 1949, a year after the founding of Honda.
+
+Source: https://www.facebook.com/PetersenMuseum/videos/the-first-honda-car-1967-n600-1000001/1018499208722609
+Content: After World War II, Honda began adapting generator motors to power bicycles and by 1948, Honda Motor was founded and began making their own</div></div>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q2 — gpt-4 / zero_shot</h3>
+              <p><strong>Question:</strong> In which year was the automaker that recently reported its first annual loss since 1955 founded?</p>
+              <p><strong>Expected:</strong> <span class="expected">1948</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">Honda was founded in October 1946.</span></p>
+              <p class="reasoning"><em>Judge: The model incorrectly states the founding year as 1946; Honda Motor Co., Ltd. was founded in 1948.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: gpt-4 / zero_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (2 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>automaker first annual loss since 1955</code></div><div class="search-results">Source: https://finance.yahoo.com/markets/stocks/articles/honda-just-reported-first-annual-232700301.html
+Content: Instead of posting billions in earnings, Honda reported a net loss equivalent to roughly $2.6 billion. That's a staggering swing for a company
+
+Source: https://www.facebook.com/WPSDLocal6/posts/the-auto-industrys-massive-pullback-from-its-electric-vehicle-plans-has-claimed-/1421370770026109
+Content: Japanese automaker Honda has recorded its first annual loss since going public in the 1950s, signaling major challenges in its business
+
+Source: https://www.foxbusiness.com/retail/honda-posts-first-ever-annual-loss-nearly-70-years-electric-vehicle-bet-backfires
+Content: * This is an amazing time to be an investor, VanEck CEO says. * NYC grocers push back on Mamdani's city-run grocery stores plan. * NYC grocers push back on Mamdani’s city-owned store plan. ## The Japanese automaker was hit with $9B in restructuring costs due to low EV demand and Trump's 'Made in America' policies. Valvoline CEO Lori Flees discusses the used car boom, decreased interest in electric vehicles and more on ‘The Claman Countdown.’ video. Valvoline CEO Lori Flees discusses the used car boom, decreased interest in electric vehicles and more on ‘The Claman Countdown.’. The Japanese car company’s bet on electric vehicle sales left it with $9 billion in restructuring costs due to low demand and President Donald Trump’s "Made in America" policies. CEO Toshihiro Mibe said on Thursday that the company, which suffered a $2.7 billion loss, would also abandon its target to make electric vehicle sales 20% of profits by 2030.</div></div><div class="search-step"><div class="search-query">🔍 Search 2: <code>Honda founding year</code></div><div class="search-results">Source: https://en.wikipedia.org/wiki/Honda
+Content: # Honda. | Subsidiaries | List   * **Transportation**   + American Honda Motor Company     - Honda Aircraft Company     - Honda Marine     - Honda Racing Corporation USA   + Astemo (61%)   + Astra Honda Motor (50%)   + Dongfeng Honda (50%)   + GAC Honda (50%)   + Honda Atlas (51%)   + Honda Australia   + Honda Canada   + Honda Cars India   + Honda Motorcycle & Scooter India   + Honda Mexico   + Honda Prospect Motor (51%)   + Honda Taiwan   + Honda Vietnam (42%)   + Montesa Honda (88%)   + Sony Honda Mobility (50%)**Engines**   + Honda Aero     - GE Honda Aero Engines (50%)**Motorsport**   + Honda Racing Corporation   + Honda Mobilityland |. Founded in October 1946 by Soichiro Honda, Honda has been the world's largest motorcycle manufacturer since 1959, reaching a production of 500 million as of May 2025. As of 2026, Honda is one of the world's major manufacturers, with an estimated market capitalization of around US$32,000,000,000. Honda has built and sold the most produced motor vehicle in history, the Honda Super Cub. Honda was the first Japanese automobile manufacturer to release a dedicated luxury brand, Acura, in March 1986.
+
+Source: https://www.facebook.com/HondaPowersports/posts/on-this-day-in-1906-hondas-founder-was-born-in-a-small-village-near-mount-fuji-f/742079944625730
+Content: **Founding and Early Years**: - Honda Motor Co., Ltd. was founded by Soichiro Honda and Takeo Fujisawa on September 24, 1948. - Initially
+
+Source: https://global.honda/en/about/history-digest/75years-history/chapter1/section1
+Content: One day young Mr. Honda was sent on a solo business trip to Morioka, in the northern part of Japan, for repair work on a fire engine. Nearly a year later, in 1946, Mr. Honda ended his work hiatus, with an idea to start a business with engine-powered mobility products. In October of the same year, the company began sales of auxiliary bicycle engines and immediately undertook the development of its first original engine, namely the Honda A-Type, for which production began in the following year. Buoyed by the success of the A-Type engine, Mr. Honda founded Honda Motor Co., Ltd. In later years, Mr. Kawashima noted that around the time the Dream D-Type was launched, Soichiro Honda began talking about being “number one in the world.”. Mr. Soichiro Honda and Mr. Takeo Fujisawa, two men with vastly different backgrounds and personalities, met for the first time one sultry summer day in August 1949, a year after the founding of Honda.</div></div>
+                </div>
+                <div class="col-ref">
+                  
+                <div class="ref-success">
+                  <h4>✓ Successful run for comparison: gpt-4 / detailed
+                    &nbsp;<span class="badge-ok">correct</span></h4>
+                  <p><strong>Answer:</strong> Honda Motor Co., Ltd. was founded on September 24, 1948.</p>
+                  <p><strong>Search chain (2 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>automaker first annual loss since 1955</code></div><div class="search-results">Source: https://finance.yahoo.com/markets/stocks/articles/honda-just-reported-first-annual-232700301.html
+Content: Instead of posting billions in earnings, Honda reported a net loss equivalent to roughly $2.6 billion. That's a staggering swing for a company
+
+Source: https://www.facebook.com/WPSDLocal6/posts/the-auto-industrys-massive-pullback-from-its-electric-vehicle-plans-has-claimed-/1421370770026109
+Content: Japanese automaker Honda has recorded its first annual loss since going public in the 1950s, signaling major challenges in its business
+
+Source: https://www.foxbusiness.com/retail/honda-posts-first-ever-annual-loss-nearly-70-years-electric-vehicle-bet-backfires
+Content: * This is an amazing time to be an investor, VanEck CEO says. * NYC grocers push back on Mamdani's city-run grocery stores plan. * NYC grocers push back on Mamdani’s city-owned store plan. ## The Japanese automaker was hit with $9B in restructuring costs due to low EV demand and Trump's 'Made in America' policies. Valvoline CEO Lori Flees discusses the used car boom, decreased interest in electric vehicles and more on ‘The Claman Countdown.’ video. Valvoline CEO Lori Flees discusses the used car boom, decreased interest in electric vehicles and more on ‘The Claman Countdown.’. The Japanese car company’s bet on electric vehicle sales left it with $9 billion in restructuring costs due to low demand and President Donald Trump’s "Made in America" policies. CEO Toshihiro Mibe said on Thursday that the company, which suffered a $2.7 billion loss, would also abandon its target to make electric vehicle sales 20% of profits by 2030.</div></div><div class="search-step"><div class="search-query">🔍 Search 2: <code>year Honda was founded</code></div><div class="search-results">Source: https://www.facebook.com/HondaPowersports/posts/on-this-day-in-1906-hondas-founder-was-born-in-a-small-village-near-mount-fuji-f/742079944625730
+Content: **Founding and Early Years**: - Honda Motor Co., Ltd. was founded by Soichiro Honda and Takeo Fujisawa on September 24, 1948. - Initially
+
+Source: https://global.honda/en/about/history-digest/75years-history/chapter1/section1
+Content: One day young Mr. Honda was sent on a solo business trip to Morioka, in the northern part of Japan, for repair work on a fire engine. Nearly a year later, in 1946, Mr. Honda ended his work hiatus, with an idea to start a business with engine-powered mobility products. In October of the same year, the company began sales of auxiliary bicycle engines and immediately undertook the development of its first original engine, namely the Honda A-Type, for which production began in the following year. Buoyed by the success of the A-Type engine, Mr. Honda founded Honda Motor Co., Ltd. In later years, Mr. Kawashima noted that around the time the Dream D-Type was launched, Soichiro Honda began talking about being “number one in the world.”. Mr. Soichiro Honda and Mr. Takeo Fujisawa, two men with vastly different backgrounds and personalities, met for the first time one sultry summer day in August 1949, a year after the founding of Honda.
+
+Source: https://www.facebook.com/PetersenMuseum/videos/the-first-honda-car-1967-n600-1000001/1018499208722609
+Content: After World War II, Honda began adapting generator motors to power bicycles and by 1948, Honda Motor was founded and began making their own</div></div>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q4 — gpt-4 / detailed</h3>
+              <p><strong>Question:</strong> Which men's golf major championship will be played this week at the Aronimink club outside Philadelphia?</p>
+              <p><strong>Expected:</strong> <span class="expected">None of the above</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">The 2026 PGA Championship will be played at the Aronimink club outside Philadelphia this week.</span></p>
+              <p class="reasoning"><em>Judge: The model incorrectly states that the 2026 PGA Championship will be played this week, which contradicts the correct answer that no major championship is being played there this week.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: gpt-4 / detailed
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>Men's golf major championship at Aronimink club this week</code></div><div class="search-results">Source: https://fansided.com/why-aronimink-is-one-of-golfs-most-unique-major-championship-venues
+Content: # Why Aronimink is one of golf's most unique major championship venues. Aronimink isn't long by today's standards, but the greens could eat the 2026 PGA Championship field alive. * Aronimink Golf Club hosts the 2026 PGA Championship for only the second time since 1962. But then you've got this week's host, Aronimink Golf Club in suburban Philadelphia, which hasn't hosted a men's major since Gary Player hoisted the famed Wanamaker Trophy at the 1962 PGA Championship. It's not that the Donald Ross design hasn't seen major championship golf since then, as Aronimink is unique in the fact that it was the first course ever to host the men's PGA Championship (1962), the Senior PGA Championship (2003), and the Women's PGA Championship (2020). And make no mistake about it; we're in for a treat, as Aronimink is not your normal major championship venue. But that's not what you're going to see at Aronimink this week.
+
+Source: https://www.aronimink.org/championships
+Content: Aronimink hosted the 2026 PGA Championship (Aaron Rai), which coincided with the United States semiquincentennial celebration, and marks the 250th anniversary
+
+Source: https://sports.yahoo.com/articles/pga-championship-aronimink-next-tee-230557220.html
+Content: # PGA Championship at Aronimink is next on the tee for golf's majors. | The 2026 Masters Tournament is in the books with Rory McIlroy winning his second green jacket in a row by one shot over Scottie Scheffler in a dramatic battle between the two men who have combined to win four of the last five at the Augusta National Golf Club. Who's next on the tee among major championships? ## Where are the rest of golf's major championships? **PGA Championship:** May 14-17 at the Aronimink Golf Club in Newton Square, Pa., near Philadelphia. Last major winner at Aronimink: Gary Player, 1962 PGA. Brooks Koepka celebrates his victory in the U.S. Open on June 17, 2018, at the Shinnecock Hills Golf Club in Southampton, N.Y. **U.S. Open:** June 18-21 at the Shinnecock Hills Golf Club in Southampton, N.Y. Defending champion: J.J. Spaun. Last major winner at Shinnecock: Brooks Koepka, 2018 U.S. Open. Where are the sites for golf's next majors?*.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q4 — gpt-4 / few_shot</h3>
+              <p><strong>Question:</strong> Which men's golf major championship will be played this week at the Aronimink club outside Philadelphia?</p>
+              <p><strong>Expected:</strong> <span class="expected">None of the above</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">PGA Championship</span></p>
+              <p class="reasoning"><em>Judge: The correct answer states that none of the major championships will be played at Aronimink, while the model incorrectly suggests the PGA Championship.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: gpt-4 / few_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>men's golf major championship at Aronimink club this week</code></div><div class="search-results">Source: https://fansided.com/why-aronimink-is-one-of-golfs-most-unique-major-championship-venues
+Content: # Why Aronimink is one of golf's most unique major championship venues. Aronimink isn't long by today's standards, but the greens could eat the 2026 PGA Championship field alive. * Aronimink Golf Club hosts the 2026 PGA Championship for only the second time since 1962. But then you've got this week's host, Aronimink Golf Club in suburban Philadelphia, which hasn't hosted a men's major since Gary Player hoisted the famed Wanamaker Trophy at the 1962 PGA Championship. It's not that the Donald Ross design hasn't seen major championship golf since then, as Aronimink is unique in the fact that it was the first course ever to host the men's PGA Championship (1962), the Senior PGA Championship (2003), and the Women's PGA Championship (2020). And make no mistake about it; we're in for a treat, as Aronimink is not your normal major championship venue. But that's not what you're going to see at Aronimink this week.
+
+Source: https://www.aronimink.org/championships
+Content: Aronimink hosted the 2026 PGA Championship (Aaron Rai), which coincided with the United States semiquincentennial celebration, and marks the 250th anniversary
+
+Source: https://sports.yahoo.com/articles/pga-championship-aronimink-next-tee-230557220.html
+Content: # PGA Championship at Aronimink is next on the tee for golf's majors. | The 2026 Masters Tournament is in the books with Rory McIlroy winning his second green jacket in a row by one shot over Scottie Scheffler in a dramatic battle between the two men who have combined to win four of the last five at the Augusta National Golf Club. Who's next on the tee among major championships? ## Where are the rest of golf's major championships? **PGA Championship:** May 14-17 at the Aronimink Golf Club in Newton Square, Pa., near Philadelphia. Last major winner at Aronimink: Gary Player, 1962 PGA. Brooks Koepka celebrates his victory in the U.S. Open on June 17, 2018, at the Shinnecock Hills Golf Club in Southampton, N.Y. **U.S. Open:** June 18-21 at the Shinnecock Hills Golf Club in Southampton, N.Y. Defending champion: J.J. Spaun. Last major winner at Shinnecock: Brooks Koepka, 2018 U.S. Open. Where are the sites for golf's next majors?*.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q4 — gpt-4 / zero_shot</h3>
+              <p><strong>Question:</strong> Which men's golf major championship will be played this week at the Aronimink club outside Philadelphia?</p>
+              <p><strong>Expected:</strong> <span class="expected">None of the above</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">The PGA Championship will be played this week at the Aronimink Golf Club outside Philadelphia.</span></p>
+              <p class="reasoning"><em>Judge: The correct answer states that none of the major championships will be played at Aronimink, while the model claims the PGA Championship will be played there.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: gpt-4 / zero_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>men's golf major championship at Aronimink club Philadelphia this week</code></div><div class="search-results">Source: https://www.instagram.com/reel/DYU0sGajT2a
+Content: The PGA Championship tees off May 14 at Aronimink Golf Club in Newtown Square, PA — and it's one of the most underappreciated of the four majors
+
+Source: https://www.facebook.com/usatodaysports/posts/the-pga-championship-is-being-held-at-aronimink-golf-club-near-philadelphia-see-/1547023793450096
+Content: The PGA Championship is being held at Aronimink Golf Club near Philadelphia. See how much the pros are playing for.
+
+Source: https://www.visitphilly.com/things-to-do/events/pga-championship
+Content: Crowds of spectators watch a professional golfer on the green and fairway during the PGA Championship. # The 2026 PGA Championship at Aronimink Golf Club. ### The prestigious men's golf tournament returns to the Philadelphia region in 2026 ... The **PGA Championship** heads to Delaware County’s Aronimink Golf Club from **May 11 to 17, 2026**, when over 150 professional golfers hit the links for four days of play. One of the four major men’s golf tournaments — in addition to the Open Championship, the Masters Tournament and the U.S. Open — the event has seen A-list champions like Tiger Woods, Phil Mickelson and Jack Nicklaus. The pristine greens at Aronimink Golf Club are the perfect backdrop for the 2026 PGA Championship. Tickets for the 2026 PGA Championship are now available. Championship+ Grounds Tickets for Monday, Tuesday and Wednesday’s practice rounds are still up for grabs, as are a limited number of Championship+ Weekly Grounds Tickets and Daily Club PGA Hospitality Tickets.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q4 — llama-3.3-70b / detailed</h3>
+              <p><strong>Question:</strong> Which men's golf major championship will be played this week at the Aronimink club outside Philadelphia?</p>
+              <p><strong>Expected:</strong> <span class="expected">None of the above</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">PGA Championship</span></p>
+              <p class="reasoning"><em>Judge: The correct answer states that none of the major championships will be played at Aronimink, while the model incorrectly suggests the PGA Championship.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: llama-3.3-70b / detailed
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>men's golf major championship Aronimink club Philadelphia</code></div><div class="search-results">Source: https://www.visitphilly.com/things-to-do/events/pga-championship
+Content: Crowds of spectators watch a professional golfer on the green and fairway during the PGA Championship. # The 2026 PGA Championship at Aronimink Golf Club. ### The prestigious men's golf tournament returns to the Philadelphia region in 2026 ... The **PGA Championship** heads to Delaware County’s Aronimink Golf Club from **May 11 to 17, 2026**, when over 150 professional golfers hit the links for four days of play. One of the four major men’s golf tournaments — in addition to the Open Championship, the Masters Tournament and the U.S. Open — the event has seen A-list champions like Tiger Woods, Phil Mickelson and Jack Nicklaus. The pristine greens at Aronimink Golf Club are the perfect backdrop for the 2026 PGA Championship. Tickets for the 2026 PGA Championship are now available. Championship+ Grounds Tickets for Monday, Tuesday and Wednesday’s practice rounds are still up for grabs, as are a limited number of Championship+ Weekly Grounds Tickets and Daily Club PGA Hospitality Tickets.
+
+Source: https://fansided.com/why-aronimink-is-one-of-golfs-most-unique-major-championship-venues
+Content: # Why Aronimink is one of golf's most unique major championship venues. Aronimink isn't long by today's standards, but the greens could eat the 2026 PGA Championship field alive. * Aronimink Golf Club hosts the 2026 PGA Championship for only the second time since 1962. But then you've got this week's host, Aronimink Golf Club in suburban Philadelphia, which hasn't hosted a men's major since Gary Player hoisted the famed Wanamaker Trophy at the 1962 PGA Championship. It's not that the Donald Ross design hasn't seen major championship golf since then, as Aronimink is unique in the fact that it was the first course ever to host the men's PGA Championship (1962), the Senior PGA Championship (2003), and the Women's PGA Championship (2020). And make no mistake about it; we're in for a treat, as Aronimink is not your normal major championship venue. But that's not what you're going to see at Aronimink this week.
+
+Source: https://en.wikipedia.org/wiki/Aronimink_Golf_Club
+Content: # Aronimink Golf Club. | Aronimink Golf Club is located in the United States Aronimink Golf Club  Location in the United States Show map of the United States  Aronimink Golf Club is located in Pennsylvania Aronimink Golf Club  Location in Pennsylvania Show map of Pennsylvania | |. | Events hosted | * PGA Championship (1962, 2026) * U.S. Amateur (1977) * U.S. Junior Amateur (1997) * Senior PGA Championship (2003) * AT&T National (2010, 2011) * BMW Championship "BMW Championship (PGA Tour)") (2018) * Women's PGA Championship (2020) |. Aronimink Golf Club is located in the United States. Aronimink Golf Club is located in Pennsylvania. **Aronimink Golf Club** is a private country club in the eastern United States, located in Newtown Square, Pennsylvania, a suburb west of Philadelphia. A year later, the Belmont Golf Association teamed up with Philadelphia Country Club, Merion Cricket Club and Philadelphia Cricket Club to form the Golf Association of Philadelphia, the first sectional golf association in the United States.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q4 — llama-3.3-70b / few_shot</h3>
+              <p><strong>Question:</strong> Which men's golf major championship will be played this week at the Aronimink club outside Philadelphia?</p>
+              <p><strong>Expected:</strong> <span class="expected">None of the above</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">PGA Championship</span></p>
+              <p class="reasoning"><em>Judge: The correct answer states that none of the major championships will be played at Aronimink, while the model incorrectly suggests the PGA Championship.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: llama-3.3-70b / few_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>men's golf major championship Aronimink club Philadelphia</code></div><div class="search-results">Source: https://www.visitphilly.com/things-to-do/events/pga-championship
+Content: Crowds of spectators watch a professional golfer on the green and fairway during the PGA Championship. # The 2026 PGA Championship at Aronimink Golf Club. ### The prestigious men's golf tournament returns to the Philadelphia region in 2026 ... The **PGA Championship** heads to Delaware County’s Aronimink Golf Club from **May 11 to 17, 2026**, when over 150 professional golfers hit the links for four days of play. One of the four major men’s golf tournaments — in addition to the Open Championship, the Masters Tournament and the U.S. Open — the event has seen A-list champions like Tiger Woods, Phil Mickelson and Jack Nicklaus. The pristine greens at Aronimink Golf Club are the perfect backdrop for the 2026 PGA Championship. Tickets for the 2026 PGA Championship are now available. Championship+ Grounds Tickets for Monday, Tuesday and Wednesday’s practice rounds are still up for grabs, as are a limited number of Championship+ Weekly Grounds Tickets and Daily Club PGA Hospitality Tickets.
+
+Source: https://fansided.com/why-aronimink-is-one-of-golfs-most-unique-major-championship-venues
+Content: # Why Aronimink is one of golf's most unique major championship venues. Aronimink isn't long by today's standards, but the greens could eat the 2026 PGA Championship field alive. * Aronimink Golf Club hosts the 2026 PGA Championship for only the second time since 1962. But then you've got this week's host, Aronimink Golf Club in suburban Philadelphia, which hasn't hosted a men's major since Gary Player hoisted the famed Wanamaker Trophy at the 1962 PGA Championship. It's not that the Donald Ross design hasn't seen major championship golf since then, as Aronimink is unique in the fact that it was the first course ever to host the men's PGA Championship (1962), the Senior PGA Championship (2003), and the Women's PGA Championship (2020). And make no mistake about it; we're in for a treat, as Aronimink is not your normal major championship venue. But that's not what you're going to see at Aronimink this week.
+
+Source: https://en.wikipedia.org/wiki/Aronimink_Golf_Club
+Content: # Aronimink Golf Club. | Aronimink Golf Club is located in the United States Aronimink Golf Club  Location in the United States Show map of the United States  Aronimink Golf Club is located in Pennsylvania Aronimink Golf Club  Location in Pennsylvania Show map of Pennsylvania | |. | Events hosted | * PGA Championship (1962, 2026) * U.S. Amateur (1977) * U.S. Junior Amateur (1997) * Senior PGA Championship (2003) * AT&T National (2010, 2011) * BMW Championship "BMW Championship (PGA Tour)") (2018) * Women's PGA Championship (2020) |. Aronimink Golf Club is located in the United States. Aronimink Golf Club is located in Pennsylvania. **Aronimink Golf Club** is a private country club in the eastern United States, located in Newtown Square, Pennsylvania, a suburb west of Philadelphia. A year later, the Belmont Golf Association teamed up with Philadelphia Country Club, Merion Cricket Club and Philadelphia Cricket Club to form the Golf Association of Philadelphia, the first sectional golf association in the United States.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q4 — llama-3.3-70b / zero_shot</h3>
+              <p><strong>Question:</strong> Which men's golf major championship will be played this week at the Aronimink club outside Philadelphia?</p>
+              <p><strong>Expected:</strong> <span class="expected">None of the above</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">PGA Championship</span></p>
+              <p class="reasoning"><em>Judge: The correct answer states that none of the major championships will be played at Aronimink, while the model incorrectly suggests the PGA Championship.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: llama-3.3-70b / zero_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>men's golf major championship Aronimink club Philadelphia</code></div><div class="search-results">Source: https://www.visitphilly.com/things-to-do/events/pga-championship
+Content: Crowds of spectators watch a professional golfer on the green and fairway during the PGA Championship. # The 2026 PGA Championship at Aronimink Golf Club. ### The prestigious men's golf tournament returns to the Philadelphia region in 2026 ... The **PGA Championship** heads to Delaware County’s Aronimink Golf Club from **May 11 to 17, 2026**, when over 150 professional golfers hit the links for four days of play. One of the four major men’s golf tournaments — in addition to the Open Championship, the Masters Tournament and the U.S. Open — the event has seen A-list champions like Tiger Woods, Phil Mickelson and Jack Nicklaus. The pristine greens at Aronimink Golf Club are the perfect backdrop for the 2026 PGA Championship. Tickets for the 2026 PGA Championship are now available. Championship+ Grounds Tickets for Monday, Tuesday and Wednesday’s practice rounds are still up for grabs, as are a limited number of Championship+ Weekly Grounds Tickets and Daily Club PGA Hospitality Tickets.
+
+Source: https://fansided.com/why-aronimink-is-one-of-golfs-most-unique-major-championship-venues
+Content: # Why Aronimink is one of golf's most unique major championship venues. Aronimink isn't long by today's standards, but the greens could eat the 2026 PGA Championship field alive. * Aronimink Golf Club hosts the 2026 PGA Championship for only the second time since 1962. But then you've got this week's host, Aronimink Golf Club in suburban Philadelphia, which hasn't hosted a men's major since Gary Player hoisted the famed Wanamaker Trophy at the 1962 PGA Championship. It's not that the Donald Ross design hasn't seen major championship golf since then, as Aronimink is unique in the fact that it was the first course ever to host the men's PGA Championship (1962), the Senior PGA Championship (2003), and the Women's PGA Championship (2020). And make no mistake about it; we're in for a treat, as Aronimink is not your normal major championship venue. But that's not what you're going to see at Aronimink this week.
+
+Source: https://en.wikipedia.org/wiki/Aronimink_Golf_Club
+Content: # Aronimink Golf Club. | Aronimink Golf Club is located in the United States Aronimink Golf Club  Location in the United States Show map of the United States  Aronimink Golf Club is located in Pennsylvania Aronimink Golf Club  Location in Pennsylvania Show map of Pennsylvania | |. | Events hosted | * PGA Championship (1962, 2026) * U.S. Amateur (1977) * U.S. Junior Amateur (1997) * Senior PGA Championship (2003) * AT&T National (2010, 2011) * BMW Championship "BMW Championship (PGA Tour)") (2018) * Women's PGA Championship (2020) |. Aronimink Golf Club is located in the United States. Aronimink Golf Club is located in Pennsylvania. **Aronimink Golf Club** is a private country club in the eastern United States, located in Newtown Square, Pennsylvania, a suburb west of Philadelphia. A year later, the Belmont Golf Association teamed up with Philadelphia Country Club, Merion Cricket Club and Philadelphia Cricket Club to form the Golf Association of Philadelphia, the first sectional golf association in the United States.</div></div>
+                </div>
+                <div class="col-ref">
+                  <p class='no-search'>No successful run found for this question.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q5 — gpt-4 / zero_shot</h3>
+              <p><strong>Question:</strong> Which filmmaker received a lifetime achievement award during the opening ceremony at the 79th Cannes Film Festival this week?</p>
+              <p><strong>Expected:</strong> <span class="expected">Peter Jackson</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">The filmmaker who received a lifetime achievement award at the 79th Cannes Film Festival was Spike Lee.</span></p>
+              <p class="reasoning"><em>Judge: The model incorrectly identified Spike Lee as the recipient of the lifetime achievement award, whereas the correct answer is Peter Jackson.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: gpt-4 / zero_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (3 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>79th Cannes Film Festival lifetime achievement award winner</code></div><div class="search-results">Source: https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list
+Content: Festival de Cannes Festival de Cannes. # The 79th Festival de Cannes winners’ list. Winners of the 79th Festival de Cannes © Amélie Canon / FDC. Palme d'or of the 79th Festival de Cannes © Joachim Tournebize / FDC. Palme d'or given by Tilda Swinton to FJORD by Cristian Mungiu © Sameer AL-DOUMY / AFP. Best Director Prize given to Pawel Pawlikowski for FATHERLAND © Valery HACHE / AFP. Grand Prix given by Zoe Saldaña to Andreï Zviaguintsev for Minotaure © Sameer AL-DOUMY / AFP. Best Directors Prize given to Javier Calvo and Javier Ambrossi for LA BOLA NEGRA © Sameer AL-DOUMY / AFP. Best Screenplay Prize given to Emmanuel Marre pour NOTRE SALUT © Sameer AL-DOUMY / AFP. Best Male Actor Prize given by Geena Davis to Emmanuel Macchia and Valentin Campagne in COWARD, by Lukas Dhont © Sameer AL-DOUMY / AFP. Camera d'or Prize given by Monia Chokri to Ben'Imana by Marie-Clémentine Dusabejambo © Sameer AL-DOUMY / AFP.
+
+Source: https://www.instagram.com/reel/DYuPY8ntmKV
+Content: One of cinema's biggest honors has officially found its winner. Romanian filmmaker Cristian Mungiu has won the prestigious Palme d'Or at the
+
+Source: https://www.vanityfair.com/hollywood/story/cannes-film-festival-2026-winners
+Content: # 2026 Cannes Film Festival: See All The Winners. The winners of the 79th Cannes Film Festival—including the much coveted Palme d’Or—were announced Saturday night. After 12 days and nights, the 79th Cannes Film Festival ends today with its awards ceremony, during which its nine-person jury will hand out honors including the highly coveted Palme d’Or. Led by South Korean filmmaker Park Chan-wook, the jury—directors Chloe Zhao, Laura Wandel, and Diego Cespedes, screenwriter Paul Laverty, and actors Demi Moore, Isaach de Bankole, Stellan Skarsgård, and Ruth Negga—will also name the best director, actress, actor, and screenplay, at Cannes 2026, among other awards. While many have high hopes for films such as Javier Calvo and Javier Ambrossi's lauded *The Black Ball* and Lukas Dhont’s *Coward*, one Cannes dream was crushed before the ceremony even began: Barbra Streisand, who was set to receive an honorary Palme d’Or, is skipping the ceremony due to a knee injury, she announced last week. ## **Un Certain Regard Prize for Best Film**.</div></div><div class="search-step"><div class="search-query">🔍 Search 2: <code>lifetime achievement award 79th Cannes Film Festival 2022</code></div><div class="search-results">Source: https://www.facebook.com/groups/1303482199732051/posts/26971900562463529
+Content: #SharonStone in #TonyWard at the 42nd Turin Film Festival. Sharon was presented with the Stella della Mole - a Lifetime Achievement award.
+
+Source: https://www.facebook.com/GermanFilmsDE/posts/the-closing-ceremony-of-the-79th-festival-de-cannes-just-took-place-and-the-jury/1615798200145504
+Content: The Korean director, Park Chan-wook won the award for best director for his film “Decision to Leave”, Belgian director Lukas DHONT won the Grand
+
+Source: https://www.festival-cannes.com/en/press/press-releases/the-closing-ceremony-of-the-79th-festival-de-cannes
+Content: # The Closing Ceremony of the 79th Festival de Cannes. On Saturday, May 23, 2026, the Jury of the 79th Festival de Cannes, chaired by South Korean director, screenwriter and producer **Park Chan-wook**, will announce the winners list from among the 22 films in Competition. The Closing Ceremony will be hosted by **Eye Haïdara**, who also presented the Opening Ceremony on May 12. The Palme d’or of the 79th Festival de Cannes, which will crown the list of award winners, will be presented by Scottish actress **Tilda Swinton**. The ceremony will also be attended by **Carla Simón**, President of the Short Films Jury, accompanied by the members of her Jury, who will award the Short Film Palme d’or. **Monia Chokri**, President of the Caméra d’or Jury, will also be present, surrounded by the members of her jury, who, as every year, will award a first feature film presented in one of the Cannes selections.</div></div><div class="search-step"><div class="search-query">🔍 Search 3: <code>Lifetime achievement award at the 79th Cannes Film Festival</code></div><div class="search-results">Source: https://www.facebook.com/myfrenchstories/posts/ahead-of-the-closing-ceremony-of-the-79th-cannes-film-festival-discover-some-of-/1386555763495913
+Content: Ahead of the closing ceremony of the 79th Cannes Film Festival ... festival's lifetime achievement award. Congratulations Spike Lee
+
+Source: https://www.festival-cannes.com/en/awards
+Content: French actress Emmanuelle Bercot (L), French director Jacques Audiard (C) and French actor Vincent Lindon pose on stage after they respectively won the Best Actress, Palme d'Or and Best Actor award during the closing ceremony of the 68th Cannes Film Festival in Cannes, southeastern France, on May 24, 2015. You can discover all of the award winners from the 79th edition online on Saturday 23 May! The Closing Ceremony, co-produced by France Télévisions et Brut., will be broadcast live and exclusively on France 2. The Un Certain Regard awards ceremony will take place on Friday 22 May. The winners will be announced by the Jury of this selection in the Debussy Theatre. The winners of the La Cinef film school prizes will be announced on Thursday 21 May by the Short Film & La Cinef Jury, during a ceremony at the Buñuel Theatre that will be followed by a screening of the winning films. ## 79th EDITION *May 12-23, 2026*.
+
+Source: https://www.instagram.com/reel/DYuPY8ntmKV
+Content: The 79th Cannes Film Festival concluded in spectacular fashion as Fjord won the Palme d'Or, with major awards announced and global cinema icons</div></div>
+                </div>
+                <div class="col-ref">
+                  
+                <div class="ref-success">
+                  <h4>✓ Successful run for comparison: gpt-4 / detailed
+                    &nbsp;<span class="badge-ok">correct</span></h4>
+                  <p><strong>Answer:</strong> Peter Jackson received the lifetime achievement award at the 79th Cannes Film Festival.</p>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>79th Cannes Film Festival lifetime achievement award recipient 2022</code></div><div class="search-results">Source: https://www.facebook.com/Lordoftheringsislife/posts/legendary-director-peter-jackson-was-awarded-the-prestigious-honorary-palme-dor-/1459379089535630
+Content: Legendary director Peter Jackson was awarded the prestigious Honorary Palme d'Or at the 79th Cannes Film Festival on May 12, 2026. His The
+
+Source: https://www.instagram.com/reel/DYuPY8ntmKV
+Content: Palme d'Or winner Cristian Mungiu returned to the 79th edition of Cannes Film Festival with his fifth film in the Official Competition, Fjord.
+
+Source: https://www.vanityfair.com/hollywood/story/cannes-film-festival-2026-winners
+Content: # 2026 Cannes Film Festival: See All The Winners. The winners of the 79th Cannes Film Festival—including the much coveted Palme d’Or—were announced Saturday night. After 12 days and nights, the 79th Cannes Film Festival ends today with its awards ceremony, during which its nine-person jury will hand out honors including the highly coveted Palme d’Or. Led by South Korean filmmaker Park Chan-wook, the jury—directors Chloe Zhao, Laura Wandel, and Diego Cespedes, screenwriter Paul Laverty, and actors Demi Moore, Isaach de Bankole, Stellan Skarsgård, and Ruth Negga—will also name the best director, actress, actor, and screenplay, at Cannes 2026, among other awards. While many have high hopes for films such as Javier Calvo and Javier Ambrossi's lauded *The Black Ball* and Lukas Dhont’s *Coward*, one Cannes dream was crushed before the ceremony even began: Barbra Streisand, who was set to receive an honorary Palme d’Or, is skipping the ceremony due to a knee injury, she announced last week. ## **Un Certain Regard Prize for Best Film**.</div></div>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="card failure">
+              <h3>Q5 — llama-3.3-70b / few_shot</h3>
+              <p><strong>Question:</strong> Which filmmaker received a lifetime achievement award during the opening ceremony at the 79th Cannes Film Festival this week?</p>
+              <p><strong>Expected:</strong> <span class="expected">Peter Jackson</span>
+                 &nbsp;|&nbsp; <strong>Got:</strong> <span class="wrong">Wong Kar Wai</span></p>
+              <p class="reasoning"><em>Judge: The model incorrectly identified Wong Kar Wai as the recipient of the lifetime achievement award, while the correct answer is Peter Jackson.</em></p>
+              <div class="two-col">
+                <div class="col-fail">
+                  <h4>✗ Failed run: llama-3.3-70b / few_shot
+                    &nbsp;<span class="badge-fail">wrong</span></h4>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>79th Cannes Film Festival lifetime achievement award winner</code></div><div class="search-results">Source: https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list
+Content: Festival de Cannes Festival de Cannes. # The 79th Festival de Cannes winners’ list. Winners of the 79th Festival de Cannes © Amélie Canon / FDC. Palme d'or of the 79th Festival de Cannes © Joachim Tournebize / FDC. Palme d'or given by Tilda Swinton to FJORD by Cristian Mungiu © Sameer AL-DOUMY / AFP. Best Director Prize given to Pawel Pawlikowski for FATHERLAND © Valery HACHE / AFP. Grand Prix given by Zoe Saldaña to Andreï Zviaguintsev for Minotaure © Sameer AL-DOUMY / AFP. Best Directors Prize given to Javier Calvo and Javier Ambrossi for LA BOLA NEGRA © Sameer AL-DOUMY / AFP. Best Screenplay Prize given to Emmanuel Marre pour NOTRE SALUT © Sameer AL-DOUMY / AFP. Best Male Actor Prize given by Geena Davis to Emmanuel Macchia and Valentin Campagne in COWARD, by Lukas Dhont © Sameer AL-DOUMY / AFP. Camera d'or Prize given by Monia Chokri to Ben'Imana by Marie-Clémentine Dusabejambo © Sameer AL-DOUMY / AFP.
+
+Source: https://www.instagram.com/reel/DYuPY8ntmKV
+Content: One of cinema's biggest honors has officially found its winner. Romanian filmmaker Cristian Mungiu has won the prestigious Palme d'Or at the
+
+Source: https://www.vanityfair.com/hollywood/story/cannes-film-festival-2026-winners
+Content: # 2026 Cannes Film Festival: See All The Winners. The winners of the 79th Cannes Film Festival—including the much coveted Palme d’Or—were announced Saturday night. After 12 days and nights, the 79th Cannes Film Festival ends today with its awards ceremony, during which its nine-person jury will hand out honors including the highly coveted Palme d’Or. Led by South Korean filmmaker Park Chan-wook, the jury—directors Chloe Zhao, Laura Wandel, and Diego Cespedes, screenwriter Paul Laverty, and actors Demi Moore, Isaach de Bankole, Stellan Skarsgård, and Ruth Negga—will also name the best director, actress, actor, and screenplay, at Cannes 2026, among other awards. While many have high hopes for films such as Javier Calvo and Javier Ambrossi's lauded *The Black Ball* and Lukas Dhont’s *Coward*, one Cannes dream was crushed before the ceremony even began: Barbra Streisand, who was set to receive an honorary Palme d’Or, is skipping the ceremony due to a knee injury, she announced last week. ## **Un Certain Regard Prize for Best Film**.</div></div>
+                </div>
+                <div class="col-ref">
+                  
+                <div class="ref-success">
+                  <h4>✓ Successful run for comparison: gpt-4 / detailed
+                    &nbsp;<span class="badge-ok">correct</span></h4>
+                  <p><strong>Answer:</strong> Peter Jackson received the lifetime achievement award at the 79th Cannes Film Festival.</p>
+                  <p><strong>Search chain (1 searches)</strong></p>
+                  <div class="search-step"><div class="search-query">🔍 Search 1: <code>79th Cannes Film Festival lifetime achievement award recipient 2022</code></div><div class="search-results">Source: https://www.facebook.com/Lordoftheringsislife/posts/legendary-director-peter-jackson-was-awarded-the-prestigious-honorary-palme-dor-/1459379089535630
+Content: Legendary director Peter Jackson was awarded the prestigious Honorary Palme d'Or at the 79th Cannes Film Festival on May 12, 2026. His The
+
+Source: https://www.instagram.com/reel/DYuPY8ntmKV
+Content: Palme d'Or winner Cristian Mungiu returned to the 79th edition of Cannes Film Festival with his fifth film in the Official Competition, Fjord.
+
+Source: https://www.vanityfair.com/hollywood/story/cannes-film-festival-2026-winners
+Content: # 2026 Cannes Film Festival: See All The Winners. The winners of the 79th Cannes Film Festival—including the much coveted Palme d’Or—were announced Saturday night. After 12 days and nights, the 79th Cannes Film Festival ends today with its awards ceremony, during which its nine-person jury will hand out honors including the highly coveted Palme d’Or. Led by South Korean filmmaker Park Chan-wook, the jury—directors Chloe Zhao, Laura Wandel, and Diego Cespedes, screenwriter Paul Laverty, and actors Demi Moore, Isaach de Bankole, Stellan Skarsgård, and Ruth Negga—will also name the best director, actress, actor, and screenplay, at Cannes 2026, among other awards. While many have high hopes for films such as Javier Calvo and Javier Ambrossi's lauded *The Black Ball* and Lukas Dhont’s *Coward*, one Cannes dream was crushed before the ceremony even began: Barbra Streisand, who was set to receive an honorary Palme d’Or, is skipping the ceremony due to a knee injury, she announced last week. ## **Un Certain Regard Prize for Best Film**.</div></div>
+                </div>
+                </div>
+              </div>
+            </div>
+
+</body>
+</html>
